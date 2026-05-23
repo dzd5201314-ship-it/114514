@@ -1,1 +1,51 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="card info-card">
+    <text class="info-text">延迟消费指花呗、美团月付等先享后付的消费方式。设置后可追踪待还金额和还款提醒。</text>
+  </view>
+
+  <view class="mode-list">
+    <view class="mode-item" wx:for="{{modes}}" wx:key="_id">
+      <view class="mode-info">
+        <text class="mode-name">{{item.name}}</text>
+        <text class="mode-date">每月 {{item.repayment_day}} 号还款</text>
+        <text class="mode-threshold" wx:if="{{item.alert_threshold > 0}}">
+          警告阈值 ¥{{item.alert_threshold}}
+        </text>
+      </view>
+      <view class="mode-actions">
+        <text class="edit-btn" bindtap="editMode" data-id="{{item._id}}">编辑</text>
+        <text class="delete-btn" bindtap="deleteMode" data-id="{{item._id}}">删除</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{modes.length === 0}}">
+      <text class="empty-text">暂未添加延迟消费方式</text>
+    </view>
+  </view>
+
+  <button class="add-btn-fixed" bindtap="showAddModal">+ 添加延迟消费方式</button>
+
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content">
+      <view class="modal-title">{{editingId ? '编辑' : '新增'}}延迟消费方式</view>
+      <view class="form-item">
+        <text class="label">名称</text>
+        <input class="input" placeholder="如：花呗、美团月付" value="{{formName}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">每月还款日</text>
+        <picker mode="selector" range="{{dayOptions}}" value="{{formDayIndex}}" bindchange="onDayChange">
+          <view class="picker">{{formDay || '请选择'}}号</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">警告阈值（元）</text>
+        <input class="input" placeholder="超过此金额提醒" value="{{formThreshold}}" bindinput="onThresholdInput" type="digit" />
+      </view>
+      <view class="modal-btns">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-save" bindtap="saveMode">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,1 +1,54 @@
 @import "../../app.wxss";
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.add-btn { color: var(--primary); font-size: 28rpx; }
+
+.category-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+.cat-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+  color: #fff;
+}
+.cat-name { flex: 1; }
+.cat-budget { color: var(--text-hint); font-size: 24rpx; margin-right: 16rpx; }
+.cat-actions { display: flex; gap: 16rpx; }
+.edit-btn { color: var(--primary); }
+.delete-btn { color: var(--danger); }
+
+.modal {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-content {
+  background: #fff; border-radius: 16rpx; padding: 40rpx;
+  width: 600rpx;
+}
+.modal-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; text-align: center; }
+.modal-input {
+  border: 1rpx solid var(--border); border-radius: 8rpx;
+  padding: 16rpx; margin-bottom: 16rpx;
+}
+.modal-btns { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.btn-cancel, .btn-save { flex: 1; border-radius: 8rpx; padding: 12rpx; text-align: center; }
+.btn-cancel { background: var(--bg); }
+.btn-save { background: var(--primary); color: #fff; }

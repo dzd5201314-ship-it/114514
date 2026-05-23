@@ -1,1 +1,63 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">支出分类</text>
+      <text class="add-btn" bindtap="addCategory" data-type="expense">+ 添加</text>
+    </view>
+    <view class="category-list">
+      <view class="category-item"
+        wx:for="{{expenseCategories}}" wx:key="_id"
+        hover-class="item-hover">
+        <view class="cat-icon" style="background:{{item.color}}">
+          <text>{{item.icon}}</text>
+        </view>
+        <text class="cat-name">{{item.name}}</text>
+        <text class="cat-budget" wx:if="{{item.budget_limit > 0}}">
+          预算 ¥{{item.budget_limit}}
+        </text>
+        <view class="cat-actions">
+          <text class="edit-btn" bindtap="editCategory" data-id="{{item._id}}">编辑</text>
+          <text class="delete-btn"
+            wx:if="{{!item.is_default}}"
+            bindtap="deleteCategory" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">收入分类</text>
+      <text class="add-btn" bindtap="addCategory" data-type="income">+ 添加</text>
+    </view>
+    <view class="category-list">
+      <view class="category-item"
+        wx:for="{{incomeCategories}}" wx:key="_id"
+        hover-class="item-hover">
+        <view class="cat-icon" style="background:{{item.color}}">
+          <text>{{item.icon}}</text>
+        </view>
+        <text class="cat-name">{{item.name}}</text>
+        <view class="cat-actions">
+          <text class="edit-btn" bindtap="editCategory" data-id="{{item._id}}">编辑</text>
+          <text class="delete-btn"
+            wx:if="{{!item.is_default}}"
+            bindtap="deleteCategory" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content">
+      <view class="modal-title">{{editingId ? '编辑分类' : '新增分类'}}</view>
+      <input class="modal-input" placeholder="分类名称" value="{{formName}}" bindinput="onNameInput" />
+      <input class="modal-input" placeholder="预算上限（元），0 表示不设限"
+        value="{{formBudget}}" bindinput="onBudgetInput" type="digit" />
+      <view class="modal-btns">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-save" bindtap="saveCategory">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
