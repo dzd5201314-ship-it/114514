@@ -17,6 +17,7 @@ App({
         name: 'login',
         success: (res) => {
           this.globalData.openid = res.result.openid;
+          wx.cloud.callFunction({ name: 'initCategories' });
           resolve(res.result.openid);
         },
         fail: (err) => {
