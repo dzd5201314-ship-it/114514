@@ -1,1 +1,22 @@
 @import "../../app.wxss";
+
+.action-cards { display: flex; gap: 16rpx; margin-bottom: 24rpx; }
+.action-card {
+  flex: 1; background: var(--card-bg); border-radius: 16rpx;
+  padding: 24rpx; text-align: center;
+}
+.action-title { font-size: 28rpx; font-weight: 500; display: block; }
+.action-desc { font-size: 22rpx; color: var(--text-hint); display: block; margin-top: 8rpx; }
+
+.report-item { }
+.report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.report-type {
+  font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 4rpx;
+}
+.report-type.weekly { background: #E3F2FD; color: #1976D2; }
+.report-type.monthly { background: #F3E5F5; color: #7B1FA2; }
+.report-period { font-size: 24rpx; color: var(--text-hint); }
+.report-summary { font-size: 30rpx; font-weight: 500; display: block; }
+.report-date { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; display: block; }
+
+.empty { text-align: center; padding: 80rpx 0; color: var(--text-hint); }

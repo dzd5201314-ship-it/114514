@@ -1,1 +1,32 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="card">
+    <view class="report-title">{{report.periodLabel}} {{report.typeText}}</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <text class="stat-label">总支出</text>
+        <text class="stat-value expense">¥{{report.expenseStr}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">总收入</text>
+        <text class="stat-value income">¥{{report.incomeStr}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">对比上期</text>
+        <text class="stat-value {{report.changeDirection}}">{{report.changeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report.topCategories.length > 0}}">
+    <text class="section-title">支出分类 Top 5</text>
+    <view class="top-cat-item" wx:for="{{report.topCategories}}" wx:key="name">
+      <text class="top-cat-name">{{item.name}}</text>
+      <text class="top-cat-amount">¥{{item.amountStr}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report.aiAdvice}}">
+    <text class="section-title">AI 消费建议</text>
+    <text class="advice-text">{{report.aiAdvice}}</text>
+  </view>
+</view>

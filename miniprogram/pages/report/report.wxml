@@ -1,1 +1,27 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="action-cards">
+    <view class="action-card" bindtap="goCompare">
+      <text class="action-title">分类纵向对比</text>
+      <text class="action-desc">查看同一分类跨期变化</text>
+    </view>
+    <view class="action-card" bindtap="generateCurrentReport">
+      <text class="action-title">刷新本期报告</text>
+      <text class="action-desc">手动触发重新生成</text>
+    </view>
+  </view>
+
+  <text class="section-title">历史报告</text>
+  <view class="report-item card" wx:for="{{reports}}" wx:key="_id"
+    bindtap="viewReport" data-id="{{item._id}}">
+    <view class="report-header">
+      <text class="report-type {{item.type}}">{{item.type === 'weekly' ? '周报' : '月报'}}</text>
+      <text class="report-period">{{item.periodLabel}}</text>
+    </view>
+    <text class="report-summary">总支出 ¥{{item.expenseStr}}</text>
+    <text class="report-date">{{item.timeStr}}</text>
+  </view>
+
+  <view class="empty" wx:if="{{reports.length === 0}}">
+    <text class="empty-text">暂无报告，系统将在周日和月末自动生成</text>
+  </view>
+</view>

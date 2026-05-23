@@ -1,1 +1,15 @@
 @import "../../app.wxss";
+
+.report-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; }
+.stat-row { display: flex; justify-content: space-around; }
+.stat-item { text-align: center; }
+.stat-label { font-size: 24rpx; color: var(--text-hint); }
+.stat-value { font-size: 36rpx; font-weight: 700; display: block; margin-top: 8rpx; }
+.stat-value.expense { color: var(--danger); }
+.stat-value.income { color: var(--primary); }
+
+.top-cat-item { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid var(--border); }
+.top-cat-name { font-size: 28rpx; }
+.top-cat-amount { font-size: 28rpx; font-weight: 500; }
+
+.advice-text { font-size: 28rpx; line-height: 1.8; color: var(--text-secondary); }

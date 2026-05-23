@@ -1,1 +1,11 @@
 @import "../../app.wxss";
+
+.picker { border: 1rpx solid var(--border); border-radius: 8rpx; padding: 16rpx; background: var(--card-bg); }
+
+.compare-item { margin-bottom: 20rpx; }
+.compare-month { font-size: 24rpx; color: var(--text-hint); display: block; }
+.compare-amount { font-size: 28rpx; font-weight: 500; display: block; margin: 4rpx 0; }
+.compare-bar-bg { height: 16rpx; background: #E8E8E8; border-radius: 8rpx; overflow: hidden; }
+.compare-bar { height: 100%; background: var(--primary); border-radius: 8rpx; transition: width 0.3s; }
+
+.empty { text-align: center; padding: 80rpx 0; color: var(--text-hint); }

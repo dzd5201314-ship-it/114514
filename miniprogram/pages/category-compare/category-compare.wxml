@@ -1,1 +1,24 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="card">
+    <text class="section-title">选择分类</text>
+    <picker mode="selector" range="{{categoryNames}}" value="{{selectedIndex}}"
+      bindchange="onCategoryChange">
+      <view class="picker">{{categoryNames[selectedIndex] || '请选择分类'}}</view>
+    </picker>
+  </view>
+
+  <view class="card" wx:if="{{compareData.length > 0}}">
+    <text class="section-title">近6个月趋势</text>
+    <view class="compare-item" wx:for="{{compareData}}" wx:key="month">
+      <text class="compare-month">{{item.month}}</text>
+      <text class="compare-amount">¥{{item.amountStr}}</text>
+      <view class="compare-bar-bg">
+        <view class="compare-bar" style="width:{{item.percent}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{compareData.length === 0 && selectedIndex >= 0}}">
+    <text class="empty-text">该分类暂无历史数据</text>
+  </view>
+</view>
