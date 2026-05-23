@@ -1,0 +1,15 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "appid": "your-appid",
+  "projectname": "finance-tracker",
+  "libVersion": "3.3.4",
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
+}
