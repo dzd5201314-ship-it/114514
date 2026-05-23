@@ -1,1 +1,93 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="mode-tabs">
+    <view class="tab {{mode === 'ai' ? 'active' : ''}}" bindtap="switchMode" data-mode="ai">AI识别</view>
+    <view class="tab {{mode === 'voice' ? 'active' : ''}}" bindtap="switchMode" data-mode="voice">语音</view>
+    <view class="tab {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">手动</view>
+  </view>
+
+  <view class="mode-panel" wx:if="{{mode === 'ai'}}">
+    <textarea class="ai-input" placeholder="说说你的消费，如：今天打车花了30元"
+      value="{{aiText}}" bindinput="onAiTextInput" auto-height />
+    <button class="submit-btn" bindtap="parseAiText"
+      loading="{{parsing}}" disabled="{{!aiText || parsing}}">
+      {{parsing ? '识别中...' : '识别并记账'}}
+    </button>
+    <view class="ai-examples">
+      <text class="example-hint">试试这些：</text>
+      <text class="example" bindtap="useExample">今天午饭花了28</text>
+      <text class="example" bindtap="useExample">昨天买衣服花了299</text>
+      <text class="example" bindtap="useExample">充了100话费</text>
+    </view>
+  </view>
+
+  <view class="mode-panel" wx:if="{{mode === 'voice'}}">
+    <view class="voice-area">
+      <view class="voice-btn {{recording ? 'recording' : ''}}"
+        bindtouchstart="startRecord" bindtouchend="stopRecord">
+        <text>{{recording ? '松开结束' : '按住说话'}}</text>
+      </view>
+      <text class="voice-status" wx:if="{{voiceText}}">识别结果：{{voiceText}}</text>
+    </view>
+    <button class="submit-btn" bindtap="parseVoiceText"
+      loading="{{parsing}}" disabled="{{!voiceText || parsing}}">
+      {{parsing ? '识别中...' : '确认并记账'}}
+    </button>
+  </view>
+
+  <view class="mode-panel" wx:if="{{mode === 'manual'}}">
+    <view class="form-group">
+      <text class="form-label">金额</text>
+      <input class="form-input" placeholder="0.00" value="{{formAmount}}"
+        bindinput="onAmountInput" type="digit" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}"
+        bindchange="onCategoryChange">
+        <view class="picker">{{categoryNames[categoryIndex] || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{formDate}}" bindchange="onDateChange">
+        <view class="picker">{{formDate || '今天'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="可选" value="{{formRemark}}"
+        bindinput="onRemarkInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">类型</text>
+      <view class="type-switch">
+        <view class="type-btn {{isExpense ? 'active expense' : ''}}"
+          bindtap="setType" data-type="expense">支出</view>
+        <view class="type-btn {{!isExpense ? 'active income' : ''}}"
+          bindtap="setType" data-type="income">收入</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="consume-type-section">
+    <text class="section-label">消费类型</text>
+    <view class="consume-type-options">
+      <view class="consume-type {{consumeType === 'instant' ? 'selected' : ''}}"
+        bindtap="setConsumeType" data-type="instant">
+        <text>即时消费</text>
+      </view>
+      <view class="consume-type {{consumeType === 'deferred' ? 'selected' : ''}}"
+        bindtap="setConsumeType" data-type="deferred">
+        <text>延迟消费</text>
+      </view>
+    </view>
+    <picker wx:if="{{consumeType === 'deferred'}}"
+      mode="selector" range="{{deferredModeNames}}" value="{{deferredModeIndex}}"
+      bindchange="onDeferredModeChange">
+      <view class="picker">选择方式：{{deferredModeNames[deferredModeIndex] || '请选择'}}</view>
+    </picker>
+  </view>
+
+  <button class="main-submit-btn" bindtap="submitBill"
+    disabled="{{submitting}}" loading="{{submitting}}">确认记账</button>
+</view>

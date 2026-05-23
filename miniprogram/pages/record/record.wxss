@@ -1,1 +1,72 @@
 @import "../../app.wxss";
+
+.mode-tabs {
+  display: flex; background: var(--card-bg); border-radius: 48rpx;
+  padding: 4rpx; margin-bottom: 24rpx;
+}
+.tab {
+  flex: 1; text-align: center; padding: 16rpx 0;
+  border-radius: 48rpx; font-size: 28rpx; color: var(--text-secondary);
+}
+.tab.active { background: var(--primary); color: #fff; }
+
+.mode-panel { margin-bottom: 24rpx; }
+
+.ai-input {
+  background: var(--card-bg); border-radius: 16rpx;
+  padding: 24rpx; min-height: 160rpx; width: 100%; box-sizing: border-box;
+}
+
+.ai-examples { margin-top: 16rpx; }
+.example-hint { font-size: 24rpx; color: var(--text-hint); }
+.example {
+  display: inline-block; background: #E8F5E9; color: var(--primary);
+  padding: 8rpx 16rpx; border-radius: 24rpx; margin-left: 16rpx;
+  font-size: 24rpx;
+}
+
+.voice-area { display: flex; flex-direction: column; align-items: center; padding: 60rpx 0; }
+.voice-btn {
+  width: 200rpx; height: 200rpx; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 32rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.voice-btn.recording { background: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.voice-status { margin-top: 16rpx; color: var(--text-secondary); }
+
+.form-group { margin-bottom: 24rpx; }
+.form-label { display: block; margin-bottom: 8rpx; font-size: 28rpx; color: var(--text-secondary); }
+.form-input {
+  border: 1rpx solid var(--border); border-radius: 8rpx; padding: 16rpx;
+  background: var(--card-bg);
+}
+.picker {
+  border: 1rpx solid var(--border); border-radius: 8rpx;
+  padding: 16rpx; background: var(--card-bg);
+}
+
+.type-switch { display: flex; gap: 16rpx; }
+.type-btn {
+  flex: 1; text-align: center; padding: 16rpx 0; border-radius: 8rpx;
+  background: var(--bg);
+}
+.type-btn.active.expense { background: #FFEBEE; color: var(--danger); }
+.type-btn.active.income { background: #E8F5E9; color: var(--primary); }
+
+.consume-type-section {
+  background: var(--card-bg); border-radius: 16rpx; padding: 24rpx; margin-bottom: 24rpx;
+}
+.section-label { font-size: 28rpx; font-weight: 500; display: block; margin-bottom: 16rpx; }
+.consume-type-options { display: flex; gap: 16rpx; margin-bottom: 16rpx; }
+.consume-type {
+  flex: 1; text-align: center; padding: 16rpx 0; border-radius: 8rpx;
+  border: 2rpx solid var(--border);
+}
+.consume-type.selected { border-color: var(--primary); color: var(--primary); }
+
+.submit-btn, .main-submit-btn {
+  background: var(--primary); color: #fff; border-radius: 48rpx;
+  padding: 16rpx 0; text-align: center;
+}
+.main-submit-btn { margin-top: 24rpx; }
