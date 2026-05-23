@@ -1,1 +1,22 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="label">月度总预算（元）</text>
+      <input class="input" placeholder="如：5000" value="{{totalBudgetYuan}}"
+        bindinput="onTotalBudgetInput" type="digit" />
+    </view>
+    <button class="save-btn" bindtap="saveTotalBudget">保存总预算</button>
+  </view>
+
+  <view class="card">
+    <text class="section-title">分类预算</text>
+    <text class="hint">设置后，在首页可看到每个分类的预算进度</text>
+    <view class="form-item" wx:for="{{categories}}" wx:key="_id">
+      <text class="label">{{item.name}}</text>
+      <input class="input" placeholder="预算（元），0 表示不限"
+        value="{{item.budgetYuan}}" bindinput="onCatBudgetInput"
+        data-id="{{item._id}}" data-index="{{index}}" type="digit" />
+    </view>
+    <button class="save-btn" bindtap="saveCategoryBudgets">保存分类预算</button>
+  </view>
+</view>

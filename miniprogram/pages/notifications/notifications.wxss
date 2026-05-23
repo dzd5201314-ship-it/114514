@@ -1,1 +1,9 @@
 @import "../../app.wxss";
+.notification-item { margin-bottom: 16rpx; }
+.notif-header { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
+.notif-type { font-size: 22rpx; color: var(--primary); background: #E8F5E9; padding: 4rpx 12rpx; border-radius: 4rpx; }
+.notif-time { font-size: 22rpx; color: var(--text-hint); }
+.notif-title { font-size: 30rpx; font-weight: 500; display: block; margin-bottom: 4rpx; }
+.notif-title.read { color: var(--text-hint); }
+.notif-content { font-size: 26rpx; color: var(--text-secondary); }
+.empty { text-align: center; padding: 80rpx 0; color: var(--text-hint); }

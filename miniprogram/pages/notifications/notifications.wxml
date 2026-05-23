@@ -1,1 +1,13 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="notification-item card" wx:for="{{notifications}}" wx:key="_id">
+    <view class="notif-header">
+      <text class="notif-type">{{item.typeText}}</text>
+      <text class="notif-time">{{item.timeStr}}</text>
+    </view>
+    <text class="notif-title {{item.is_read ? 'read' : ''}}">{{item.title}}</text>
+    <text class="notif-content">{{item.content}}</text>
+  </view>
+  <view class="empty" wx:if="{{notifications.length === 0}}">
+    <text class="empty-text">暂无通知</text>
+  </view>
+</view>

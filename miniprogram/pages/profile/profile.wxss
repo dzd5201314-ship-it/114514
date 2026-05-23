@@ -1,1 +1,8 @@
 @import "../../app.wxss";
+.menu-list { background: var(--card-bg); border-radius: 16rpx; }
+.menu-item { display: flex; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--border); }
+.menu-item:last-child { border-bottom: none; }
+.menu-text { flex: 1; font-size: 30rpx; }
+.menu-arrow { color: var(--text-hint); margin-left: 12rpx; }
+.menu-badge { background: var(--danger); border-radius: 50%; min-width: 36rpx; height: 36rpx; display: flex; align-items: center; justify-content: center; }
+.menu-badge text { color: #fff; font-size: 20rpx; }
