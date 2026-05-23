@@ -2,8 +2,9 @@ const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 const _ = db.command;
+const https = require('https');
 
-const DEEPSEEK_API_URL = 'https://api.deepseek.com/v1/chat/completions';
+const DEEPSEEK_API_URL = 'api.deepseek.com';
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 
 function getWeekRange(targetDate) {
@@ -18,30 +19,57 @@ function getWeekRange(targetDate) {
   return { start: monday, end: sunday };
 }
 
-async function callDeepSeek(messages) {
-  try {
-    const res = await fetch(DEEPSEEK_API_URL, {
+function callDeepSeek(messages) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify({
+      model: 'deepseek-chat',
+      messages,
+      max_tokens: 500,
+      temperature: 0.3,
+    });
+
+    const options = {
+      hostname: DEEPSEEK_API_URL,
+      path: '/v1/chat/completions',
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Length': Buffer.byteLength(body),
       },
-      body: JSON.stringify({
-        model: 'deepseek-chat',
-        messages,
-        max_tokens: 500,
-        temperature: 0.3,
-      }),
+      timeout: 15000,
+    };
+
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          if (!parsed.choices || !parsed.choices[0]) {
+            reject(new Error('DeepSeek returned unexpected response'));
+          } else {
+            resolve(parsed.choices[0].message.content);
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
     });
-    const data = await res.json();
-    if (!data.choices || !data.choices[0]) {
-      throw new Error('DeepSeek returned unexpected response');
-    }
-    return data.choices[0].message.content;
-  } catch (err) {
-    console.error('DeepSeek API error:', err.message);
-    throw err;
-  }
+
+    req.on('error', (err) => {
+      console.error('DeepSeek API error:', err.message);
+      reject(err);
+    });
+
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('DeepSeek request timeout'));
+    });
+
+    req.write(body);
+    req.end();
+  });
 }
 
 async function generateForUser(openid, reportType, periodStart, periodEnd, label) {

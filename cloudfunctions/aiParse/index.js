@@ -1,31 +1,61 @@
 const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
+const https = require('https');
 
-const DEEPSEEK_API_URL = 'https://api.deepseek.com/v1/chat/completions';
+const DEEPSEEK_API_URL = 'api.deepseek.com';
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 
-async function callDeepSeek(messages, maxTokens = 200) {
-  const response = await fetch(DEEPSEEK_API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${DEEPSEEK_API_KEY}`,
-    },
-    body: JSON.stringify({
+function callDeepSeek(messages, maxTokens = 200) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify({
       model: 'deepseek-chat',
       messages,
       max_tokens: maxTokens,
       temperature: 0.1,
-    }),
+    });
+
+    const options = {
+      hostname: DEEPSEEK_API_URL,
+      path: '/v1/chat/completions',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Length': Buffer.byteLength(body),
+      },
+      timeout: 10000,
+    };
+
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          if (!parsed.choices || !parsed.choices[0]) {
+            reject(new Error(`DeepSeek API response error: ${data}`));
+          } else {
+            resolve(parsed.choices[0].message.content);
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+
+    req.on('error', (err) => {
+      reject(new Error(`DeepSeek request failed: ${err.message}`));
+    });
+
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('DeepSeek request timeout'));
+    });
+
+    req.write(body);
+    req.end();
   });
-
-  if (!response.ok) {
-    throw new Error(`DeepSeek API error: ${response.status}`);
-  }
-
-  const data = await response.json();
-  return data.choices[0].message.content;
 }
 
 exports.main = async (event, context) => {
@@ -88,6 +118,7 @@ exports.main = async (event, context) => {
 
     return { success: true, data: parsed };
   } catch (err) {
+    console.error('[aiParse] Error:', err.message, err.stack);
     if (err instanceof SyntaxError) {
       return { success: false, error: 'AI 解析结果异常，请手动录入' };
     }
