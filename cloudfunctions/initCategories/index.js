@@ -24,16 +24,22 @@ const DEFAULT_INCOME_CATEGORIES = [
 ];
 
 exports.main = async (event, context) => {
-  const { OPENID } = cloud.getWXContext();
-  const existing = await db.collection('categories')
-    .where({ user_id: OPENID }).count();
-  if (existing.total > 0) {
-    return { initialized: false, message: '分类已存在' };
+  try {
+    const { OPENID } = cloud.getWXContext();
+    if (!OPENID) return { success: false, error: '无法获取用户身份' };
+
+    const existing = await db.collection('categories')
+      .where({ user_id: OPENID }).count();
+    if (existing.total > 0) {
+      return { success: true, initialized: false, message: '分类已存在' };
+    }
+    const allCategories = [...DEFAULT_EXPENSE_CATEGORIES, ...DEFAULT_INCOME_CATEGORIES]
+      .map((c) => ({ ...c, user_id: OPENID, budget_limit: 0, created_at: new Date() }));
+    await Promise.all(allCategories.map((cat) =>
+      db.collection('categories').add({ data: cat })
+    ));
+    return { success: true, initialized: true, count: allCategories.length };
+  } catch (err) {
+    return { success: false, error: err.message || '初始化分类失败' };
   }
-  const allCategories = [...DEFAULT_EXPENSE_CATEGORIES, ...DEFAULT_INCOME_CATEGORIES]
-    .map((c) => ({ ...c, user_id: OPENID, budget_limit: 0, created_at: new Date() }));
-  for (const cat of allCategories) {
-    await db.collection('categories').add({ data: cat });
-  }
-  return { initialized: true, count: allCategories.length };
 };
