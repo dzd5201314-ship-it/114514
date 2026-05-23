@@ -1,1 +1,77 @@
-<view class="container"><text>页面内容</text></view>
+<view class="container">
+  <view class="streak-card card" wx:if="{{streakDays > 0}}">
+    <text class="streak-text">已连续记账 <text class="streak-num">{{streakDays}}</text> 天</text>
+  </view>
+
+  <view class="overview card">
+    <view class="overview-row">
+      <view class="overview-item">
+        <text class="ov-label">本月支出</text>
+        <text class="ov-value expense">{{formatMoney(monthExpense)}}</text>
+      </view>
+      <view class="overview-item">
+        <text class="ov-label">本月收入</text>
+        <text class="ov-value income">{{formatMoney(monthIncome)}}</text>
+      </view>
+      <view class="overview-item">
+        <text class="ov-label">结余</text>
+        <text class="ov-value">{{formatMoney(monthIncome - monthExpense)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="budget-card card" wx:if="{{totalBudget > 0}}">
+    <view class="budget-header">
+      <text class="budget-title">月度预算</text>
+      <text class="budget-amount">{{formatMoney(monthExpense)}} / {{formatMoney(totalBudget)}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill {{budgetPercent >= 80 ? (budgetPercent >= 100 ? 'over' : 'warn') : ''}}"
+        style="width:{{budgetPercent > 100 ? 100 : budgetPercent}}%"></view>
+    </view>
+    <text class="budget-remain">
+      {{budgetPercent >= 100 ? '已超支' : '剩余 ' + formatMoney(totalBudget - monthExpense)}}
+    </text>
+  </view>
+
+  <view class="category-budgets card" wx:if="{{categoryBudgets.length > 0}}">
+    <text class="section-title">分类预算</text>
+    <view class="cat-budget-item" wx:for="{{categoryBudgets}}" wx:key="_id">
+      <view class="cat-budget-header">
+        <text class="cat-budget-name">{{item.name}}</text>
+        <text class="cat-budget-amount">{{formatMoney(item.spent)}} / {{formatMoney(item.limit)}}</text>
+      </view>
+      <view class="progress-bar small">
+        <view class="progress-fill {{item.percent >= 80 ? (item.percent >= 100 ? 'over' : 'warn') : ''}}"
+          style="width:{{item.percent > 100 ? 100 : item.percent}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="recent-bills card">
+    <view class="section-header">
+      <text class="section-title">近期流水</text>
+    </view>
+    <view class="bill-item" wx:for="{{recentBills}}" wx:key="_id">
+      <view class="bill-left">
+        <text class="bill-category">{{item.categoryName}}</text>
+        <text class="bill-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+      </view>
+      <view class="bill-right">
+        <text class="bill-amount {{item.is_expense ? 'expense' : 'income'}}">
+          {{item.is_expense ? '-' : '+'}}{{formatMoney(item.amount)}}
+        </text>
+        <text class="bill-date">{{item.dateStr}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{recentBills.length === 0}}">
+      <text class="empty-text">暂无记账记录</text>
+    </view>
+  </view>
+
+  <view class="notification-entry" bindtap="goNotifications" wx:if="{{unreadCount > 0}}">
+    <text class="badge">{{unreadCount}}</text>
+    <text>条新通知</text>
+    <text class="arrow">></text>
+  </view>
+</view>

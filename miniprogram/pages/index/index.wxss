@@ -1,1 +1,50 @@
 @import "../../app.wxss";
+
+.streak-card { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); text-align: center; padding: 20rpx; }
+.streak-text { font-size: 28rpx; color: #E65100; }
+.streak-num { font-size: 40rpx; font-weight: 700; }
+
+.overview-row { display: flex; justify-content: space-around; }
+.overview-item { text-align: center; }
+.ov-label { font-size: 24rpx; color: var(--text-hint); }
+.ov-value { font-size: 36rpx; font-weight: 700; display: block; margin-top: 8rpx; }
+.ov-value.expense { color: var(--danger); }
+.ov-value.income { color: var(--primary); }
+
+.budget-header { display: flex; justify-content: space-between; margin-bottom: 12rpx; }
+.budget-title { font-weight: 500; }
+.budget-amount { color: var(--text-secondary); }
+
+.progress-bar { height: 16rpx; background: #E8E8E8; border-radius: 8rpx; overflow: hidden; }
+.progress-bar.small { height: 12rpx; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 8rpx; transition: width 0.3s; }
+.progress-fill.warn { background: var(--warning); }
+.progress-fill.over { background: var(--danger); }
+.budget-remain { font-size: 24rpx; color: var(--text-hint); margin-top: 8rpx; display: block; }
+
+.cat-budget-item { margin-bottom: 16rpx; }
+.cat-budget-header { display: flex; justify-content: space-between; margin-bottom: 6rpx; font-size: 26rpx; }
+.cat-budget-name { color: var(--text-secondary); }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+
+.bill-item { display: flex; justify-content: space-between; padding: 20rpx 0; border-bottom: 1rpx solid var(--border); }
+.bill-left { flex: 1; }
+.bill-category { font-size: 30rpx; }
+.bill-remark { font-size: 24rpx; color: var(--text-hint); display: block; margin-top: 4rpx; }
+.bill-right { text-align: right; }
+.bill-amount { font-size: 30rpx; font-weight: 500; display: block; }
+.bill-amount.expense { color: var(--text-primary); }
+.bill-amount.income { color: var(--primary); }
+.bill-date { font-size: 22rpx; color: var(--text-hint); }
+
+.empty { text-align: center; padding: 40rpx 0; color: var(--text-hint); }
+
+.notification-entry {
+  position: fixed; bottom: 100rpx; left: 40rpx; right: 40rpx;
+  background: var(--card-bg); border-radius: 48rpx; padding: 20rpx 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+  display: flex; align-items: center; font-size: 28rpx;
+}
+.badge { background: var(--danger); color: #fff; border-radius: 50%; width: 40rpx; height: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 22rpx; margin-right: 12rpx; }
+.arrow { margin-left: auto; color: var(--text-hint); }
