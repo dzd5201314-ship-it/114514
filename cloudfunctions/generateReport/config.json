@@ -1,0 +1,14 @@
+{
+  "triggers": [
+    {
+      "name": "weeklyReport",
+      "type": "timer",
+      "config": "0 0 20 * * 0"
+    },
+    {
+      "name": "monthlyReport",
+      "type": "timer",
+      "config": "0 0 20 28-31 * * *"
+    }
+  ]
+}
