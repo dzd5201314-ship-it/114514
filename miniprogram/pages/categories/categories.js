@@ -17,6 +17,9 @@ Page({
 
   async loadCategories() {
     const app = getApp();
+    if (app.globalData.loginPromise) {
+      await app.globalData.loginPromise;
+    }
     const res = await db.collection('categories')
       .where({ user_id: app.globalData.openid })
       .get();

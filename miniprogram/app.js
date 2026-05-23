@@ -1,13 +1,15 @@
 App({
   onLaunch() {
+    console.log('[APP] onLaunch start');
     if (!wx.cloud) {
       console.error('请使用 2.2.3 或以上的基础库以使用云能力');
       return;
     }
     wx.cloud.init({
-      env: 'your-env-id',
+      env: 'cloud1-d5gdkokixe9355996',
       traceUser: true,
     });
+    console.log('[APP] cloud.init done, calling login...');
     this.globalData.loginPromise = this.autoLogin();
   },
 
@@ -16,15 +18,18 @@ App({
       wx.cloud.callFunction({
         name: 'login',
         success: (res) => {
+          console.log('[APP] login success:', res.result);
           this.globalData.openid = res.result.openid;
+          console.log('[APP] calling initCategories...');
           wx.cloud.callFunction({
             name: 'initCategories',
-            fail: (err) => console.error('分类初始化失败:', err),
+            success: (r) => console.log('[APP] initCategories success:', r.result),
+            fail: (err) => console.error('[APP] initCategories fail:', err),
           });
           resolve(res.result.openid);
         },
         fail: (err) => {
-          wx.showToast({ title: '登录失败，请重试', icon: 'none' });
+          console.error('[APP] login fail:', err);
           reject(err);
         },
       });

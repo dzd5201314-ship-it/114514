@@ -65,6 +65,9 @@ Page({
 
   async loadCategories() {
     const app = getApp();
+    if (app.globalData.loginPromise) {
+      await app.globalData.loginPromise;
+    }
     const res = await db.collection('categories')
       .where({ user_id: app.globalData.openid, type: 'expense' }).get();
     this.setData({
@@ -75,6 +78,9 @@ Page({
 
   async loadDeferredModes() {
     const app = getApp();
+    if (app.globalData.loginPromise) {
+      await app.globalData.loginPromise;
+    }
     const res = await db.collection('deferred_modes')
       .where({ user_id: app.globalData.openid }).get();
     this.setData({

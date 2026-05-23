@@ -16,6 +16,9 @@ Page({
 
   async loadModes() {
     const app = getApp();
+    if (app.globalData.loginPromise) {
+      await app.globalData.loginPromise;
+    }
     const res = await db.collection('deferred_modes')
       .where({ user_id: app.globalData.openid }).get();
     this.setData({ modes: res.data });
