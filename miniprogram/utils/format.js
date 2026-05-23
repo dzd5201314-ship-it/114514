@@ -5,7 +5,8 @@ function centsToYuan(cents) {
 
 // 金额：元 → 分（存储用）
 function yuanToCents(yuan) {
-  return Math.round(parseFloat(yuan) * 100);
+  const num = parseFloat(yuan);
+  return isNaN(num) ? 0 : Math.round(num * 100);
 }
 
 // 格式化金额显示（带千分位）

@@ -1,5 +1,3 @@
-const defaultAvatar = 'cloud://default-avatar.png';
-
 App({
   onLaunch() {
     if (!wx.cloud) {
@@ -10,23 +8,28 @@ App({
       env: 'your-env-id',
       traceUser: true,
     });
-    this.autoLogin();
+    this.globalData.loginPromise = this.autoLogin();
   },
 
   autoLogin() {
-    wx.cloud.callFunction({
-      name: 'login',
-      success: (res) => {
-        this.globalData.openid = res.result.openid;
-      },
-      fail: () => {
-        wx.showToast({ title: '登录失败，请重试', icon: 'none' });
-      },
+    return new Promise((resolve, reject) => {
+      wx.cloud.callFunction({
+        name: 'login',
+        success: (res) => {
+          this.globalData.openid = res.result.openid;
+          resolve(res.result.openid);
+        },
+        fail: (err) => {
+          wx.showToast({ title: '登录失败，请重试', icon: 'none' });
+          reject(err);
+        },
+      });
     });
   },
 
   globalData: {
     openid: '',
     userProfile: null,
+    loginPromise: null,
   },
 });
