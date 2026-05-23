@@ -30,7 +30,7 @@ exports.main = async () => {
 
       await db.collection('notifications').add({
         data: {
-          user_id: mode.user_id, type: 'repayment',
+          user_id: mode.user_id, _openid: mode.user_id, type: 'repayment',
           title: `${mode.name} 还款提醒`,
           content: `距离还款日还有 ${daysUntilRepay} 天，当前待还 ¥${(totalDeferred / 100).toFixed(2)}`,
           is_read: false, created_at: new Date(),
@@ -40,7 +40,7 @@ exports.main = async () => {
       if (mode.alert_threshold > 0 && totalDeferred >= mode.alert_threshold) {
         await db.collection('notifications').add({
           data: {
-            user_id: mode.user_id, type: 'threshold_warning',
+            user_id: mode.user_id, _openid: mode.user_id, type: 'threshold_warning',
             title: `${mode.name} 超出阈值`,
             content: `本月 ${mode.name} 消费 ¥${(totalDeferred / 100).toFixed(2)}，已超过设定的警告阈值 ¥${(mode.alert_threshold / 100).toFixed(2)}，请注意下月还款压力`,
             is_read: false, created_at: new Date(),

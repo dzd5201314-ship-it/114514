@@ -122,7 +122,7 @@ ${deferredTotal > 0 ? `延迟消费：¥${(deferredTotal / 100).toFixed(2)}（�
 
     await db.collection('reports').add({
       data: {
-        user_id: openid, type: reportType,
+        user_id: openid, _openid: openid, type: reportType,
         period_start: periodStart, period_end: periodEnd,
         content: stats, ai_advice: aiAdvice,
         created_at: new Date(),
@@ -131,7 +131,7 @@ ${deferredTotal > 0 ? `延迟消费：¥${(deferredTotal / 100).toFixed(2)}（�
 
     await db.collection('notifications').add({
       data: {
-        user_id: openid, type: 'report',
+        user_id: openid, _openid: openid, type: 'report',
         title: `${label}已生成`,
         content: `总支出 ¥${(totalExpense / 100).toFixed(2)}${prevTotalExpense > 0 ? '，比上期' + (prevTotalExpense > totalExpense ? '减少' : '增加') : ''}`,
         is_read: false, created_at: new Date(),

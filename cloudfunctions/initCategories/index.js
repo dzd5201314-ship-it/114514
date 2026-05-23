@@ -34,7 +34,7 @@ exports.main = async (event, context) => {
       return { success: true, initialized: false, message: '分类已存在' };
     }
     const allCategories = [...DEFAULT_EXPENSE_CATEGORIES, ...DEFAULT_INCOME_CATEGORIES]
-      .map((c) => ({ ...c, user_id: OPENID, budget_limit: 0, created_at: new Date() }));
+      .map((c) => ({ ...c, user_id: OPENID, _openid: OPENID, budget_limit: 0, created_at: new Date() }));
     await Promise.all(allCategories.map((cat) =>
       db.collection('categories').add({ data: cat })
     ));

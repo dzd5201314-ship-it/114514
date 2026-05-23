@@ -14,6 +14,7 @@ exports.main = async (event, context) => {
       await db.collection('user_profile').add({
         data: {
           user_id: OPENID,
+          _openid: OPENID,
           streak_days: 0,
           last_record_date: null,
           created_at: new Date(),
