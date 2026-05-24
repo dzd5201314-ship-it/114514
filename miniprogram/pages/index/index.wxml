@@ -50,7 +50,8 @@
     <view class="section-header">
       <text class="section-title">近期流水</text>
     </view>
-    <view class="bill-item" wx:for="{{recentBills}}" wx:key="_id">
+    <view class="bill-item" wx:for="{{recentBills}}" wx:key="_id"
+      bindtap="editBill" data-id="{{item._id}}" hover-class="item-hover">
       <view class="bill-left">
         <text class="bill-category">{{item.categoryName}}</text>
         <text class="bill-remark" wx:if="{{item.remark}}">{{item.remark}}</text>

@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">金额（元）</text>
+      <input class="form-input" value="{{amountYuan}}" bindinput="onAmountInput" type="digit" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">类型</text>
+      <view class="type-switch">
+        <view class="type-btn {{isExpense ? 'active expense' : ''}}" bindtap="setType" data-type="expense">支出</view>
+        <view class="type-btn {{!isExpense ? 'active income' : ''}}" bindtap="setType" data-type="income">收入</view>
+      </view>
+    </view>
+
+    <view class="form-group" wx:if="{{isExpense}}">
+      <text class="form-label">分类</text>
+      <picker mode="selector" range="{{expenseCategoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker">{{expenseCategoryNames[categoryIndex] || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group" wx:if="{{!isExpense}}">
+      <text class="form-label">分类</text>
+      <picker mode="selector" range="{{incomeCategoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker">{{incomeCategoryNames[categoryIndex] || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{dateStr}}" bindchange="onDateChange">
+        <view class="picker">{{dateStr}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <input class="form-input" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+
+    <button class="save-btn" bindtap="saveBill" loading="{{saving}}">保存修改</button>
+  </view>
+
+  <button class="delete-btn" bindtap="deleteBill">删除此账单</button>
+</view>

@@ -142,6 +142,11 @@ Page({
     wx.navigateTo({ url: '/pages/notifications/notifications' });
   },
 
+  editBill(e) {
+    const id = e.currentTarget.dataset.id;
+    wx.navigateTo({ url: '/pages/bill-edit/bill-edit?id=' + id });
+  },
+
   onPullDownRefresh() {
     this.loadAll().then(() => wx.stopPullDownRefresh());
   },

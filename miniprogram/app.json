@@ -9,7 +9,8 @@
     "pages/notifications/notifications",
     "pages/categories/categories",
     "pages/deferred-modes/deferred-modes",
-    "pages/budget/budget"
+    "pages/budget/budget",
+    "pages/bill-edit/bill-edit"
   ],
   "window": {
     "navigationBarBackgroundColor": "#4CAF50",
