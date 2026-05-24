@@ -1,5 +1,7 @@
 @import "../../app.wxss";
 
+page { --border: rgba(233, 82, 149, 0.35); }
+
 .page-bg {
   position: fixed;
   bottom: 0;
