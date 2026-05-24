@@ -118,14 +118,27 @@ Page({
     const app = getApp();
     const res = await db.collection('bills')
       .where({ user_id: app.globalData.openid })
-      .orderBy('created_at', 'desc').limit(10).get();
+      .orderBy('date', 'desc').limit(30).get();
 
     const catRes = await db.collection('categories')
       .where({ user_id: app.globalData.openid }).get();
     const catMap = {};
     catRes.data.forEach((c) => { catMap[c._id] = c.name; });
 
-    const bills = res.data.map((b) => ({
+    // 按日期分组，同一天内按录入时间升序（早录入在上）
+    const grouped = {};
+    for (const b of res.data) {
+      const dateKey = new Date(b.date).toDateString();
+      if (!grouped[dateKey]) grouped[dateKey] = [];
+      grouped[dateKey].push(b);
+    }
+    const sorted = [];
+    for (const [, group] of Object.entries(grouped)) {
+      group.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+      sorted.push(...group);
+    }
+
+    const bills = sorted.slice(0, 15).map((b) => ({
       _id: b._id,
       categoryName: catMap[b.category_id] || '未知',
       remark: b.remark,
