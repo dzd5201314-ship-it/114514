@@ -11,16 +11,39 @@
 .ov-value.expense { color: var(--danger); }
 .ov-value.income { color: var(--primary); }
 
-.budget-header { display: flex; justify-content: space-between; margin-bottom: 12rpx; }
-.budget-title { font-weight: 500; }
-.budget-amount { color: var(--text-secondary); }
-
-.progress-bar { height: 16rpx; background: #E8E8E8; border-radius: 8rpx; overflow: hidden; }
-.progress-bar.small { height: 12rpx; }
-.progress-fill { height: 100%; background: var(--primary); border-radius: 8rpx; transition: width 0.3s; }
-.progress-fill.warn { background: var(--warning); }
-.progress-fill.over { background: var(--danger); }
-.budget-remain { font-size: 24rpx; color: var(--text-hint); margin-top: 8rpx; display: block; }
+.budget-ring-area {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 auto 16rpx;
+}
+.budget-ring-canvas {
+  width: 160rpx;
+  height: 160rpx;
+}
+.budget-ring-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.budget-ring-pct {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--bocchi-pink);
+  display: block;
+}
+.budget-ring-label {
+  font-size: 20rpx;
+  color: var(--text-hint);
+  display: block;
+}
+.budget-amount-center {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+}
 
 .cat-budget-item { margin-bottom: 16rpx; }
 .cat-budget-header { display: flex; justify-content: space-between; margin-bottom: 6rpx; font-size: 26rpx; }

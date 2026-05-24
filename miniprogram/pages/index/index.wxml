@@ -21,15 +21,14 @@
   </view>
 
   <view class="budget-card card" wx:if="{{budgetPercent > 0}}">
-    <view class="budget-header">
-      <text class="budget-title">月度预算</text>
-      <text class="budget-amount">{{budgetSpentStr}} / {{budgetTotalStr}}</text>
+    <view class="budget-ring-area">
+      <canvas type="2d" id="budgetRing" class="budget-ring-canvas"></canvas>
+      <view class="budget-ring-text">
+        <text class="budget-ring-pct">{{budgetPercent}}%</text>
+        <text class="budget-ring-label">{{budgetRemainStr}}</text>
+      </view>
     </view>
-    <view class="progress-bar">
-      <view class="progress-fill {{budgetPercent >= 80 ? (budgetPercent >= 100 ? 'over' : 'warn') : ''}}"
-        style="width:{{budgetPercent > 100 ? 100 : budgetPercent}}%"></view>
-    </view>
-    <text class="budget-remain">{{budgetRemainStr}}</text>
+    <text class="budget-amount-center">{{budgetSpentStr}} / {{budgetTotalStr}}</text>
   </view>
 
   <view class="category-budgets card" wx:if="{{categoryBudgets.length > 0}}">

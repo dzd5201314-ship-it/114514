@@ -77,6 +77,9 @@ Page({
         budgetTotalStr: formatMoney(total),
         budgetRemainStr: pct >= 100 ? '已超支' : '剩余 ' + formatMoney(total - expense),
       });
+      if (pct > 0) {
+        setTimeout(() => this.drawBudgetRing(pct), 200);
+      }
     } else {
       this.setData({ budgetPercent: 0 });
     }
@@ -136,6 +139,47 @@ Page({
     const res = await db.collection('notifications')
       .where({ user_id: app.globalData.openid, is_read: false }).count();
     this.setData({ unreadCount: res.total });
+  },
+
+  drawBudgetRing(percent) {
+    const query = wx.createSelectorQuery();
+    query.select('#budgetRing')
+      .fields({ node: true, size: true })
+      .exec((res) => {
+        if (!res[0] || !res[0].node) return;
+        const canvas = res[0].node;
+        const ctx = canvas.getContext('2d');
+        const dpr = wx.getSystemInfoSync().pixelRatio;
+
+        const size = 160;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.scale(dpr, dpr);
+
+        const cx = size / 2, cy = size / 2;
+        const r = size / 2 - 8;
+        const lineWidth = 10;
+
+        // Background ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.lineWidth = lineWidth;
+        ctx.strokeStyle = '#F0E0E8';
+        ctx.stroke();
+
+        // Foreground arc
+        const endAngle = -Math.PI / 2 + (Math.PI * 2 * Math.min(percent, 100) / 100);
+        let color = '#E95295';
+        if (percent >= 100) color = '#E85D75';
+        else if (percent >= 80) color = '#F5A623';
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, -Math.PI / 2, endAngle);
+        ctx.lineWidth = lineWidth;
+        ctx.strokeStyle = color;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      });
   },
 
   goNotifications() {
