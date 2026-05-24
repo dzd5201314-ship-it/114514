@@ -59,15 +59,21 @@ exports.main = async (event, context) => {
       return `${name} ${sign}¥${(b.amount/100).toFixed(0)}`;
     }).join('、');
 
-    const prompt = `根据以下今日记账数据，写一段日常感日记（80-120字，日文假名+汉字，不用罗马音，用「〜」「♪」结尾）：
+    const prompt = `根据以下今日记账数据，写一段日常感日记（80-120字）。
 
 总支出 ¥${(totalExpense/100).toFixed(0)}
 总收入 ¥${(totalIncome/100).toFixed(0)}
 今日流水：${billList}
-日期：${today.getMonth()+1}月${today.getDate()}日`;
+日期：${today.getMonth()+1}月${today.getDate()}日
+
+写作规则：
+- 正文用中文，像在和朋友聊天
+- 语气词和感叹用日语点缀（如：〜、ね、よ、かな、でしょう、わ、ぞ、ぜ）
+- 日常高频单词可以用日语（如：お金、買い物、食事、美味しい）
+- 不要整句用日语，保证中文读者能理解`;
 
     const content = await callDeepSeek([
-      { role: 'system', content: '你是喜多郁代，阳光温暖的女高中生。写日记时语气日常、亲切，像在和朋友聊天。' },
+      { role: 'system', content: '你是喜多郁代，阳光温暖的女高中生。写日记时正文用中文，语气词用日语点缀，亲切自然。' },
       { role: 'user', content: prompt },
     ]);
 
