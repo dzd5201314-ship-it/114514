@@ -167,29 +167,26 @@ function callDeepSeekRole(role, messages) {
 - 平静
 - 有一点毒舌
 - 像看透一切
-- 经常以：「ふむ」开头
+- 经常以「ふむ」开头
 - 不要情绪过大
 - 不要长篇分析
 - 不要突然温柔
 
 【语言规则】
-- 主体使用中文
-- 少量加入自然日语词汇
-- 使用日语汉字和假名
-- 不要罗马音
-- 禁止整句日语
-- 日语占比不要超过10%
+- 全部使用中文
+- 不要使用任何日语词汇或假名
+- 唯一的例外：开头固定用「ふむ」
 
 【功能目标】
 根据用户近三个月消费习惯，
 判断其消费人格。
 
 人格类型包括：
-- 衝動買い戦士
-- 節約の達人
-- 社交キング
-- デリバリー依存症
-- バランス上手
+- 冲动购物战士
+- 省钱达人
+- 社交买单王
+- 外卖依赖者
+- 均衡理财家
 
 然后生成一句冷淡简短的人格评价。
 
@@ -366,16 +363,16 @@ async function generateForUser(openid, reportType, periodStart, periodEnd, label
         const foodPct = total3m > 0 ? foodAmt / total3m : 0;
         const socialPct = total3m > 0 ? socialAmt / total3m : 0;
 
-        let personalityType = 'バランス上手';
-        if (shopPct > 0.3) personalityType = '衝動買い戦士';
-        else if (socialPct > 0.25) personalityType = '社交キング';
-        else if (foodPct > 0.35) personalityType = 'デリバリー依存症';
+        let personalityType = '均衡理财家';
+        if (shopPct > 0.3) personalityType = '冲动购物战士';
+        else if (socialPct > 0.25) personalityType = '社交买单王';
+        else if (foodPct > 0.35) personalityType = '外卖依赖者';
 
         const trendBills = threeMonthBills.data.sort((a,b) => new Date(a.date) - new Date(b.date));
         if (trendBills.length >= 2) {
           const firstHalf = trendBills.slice(0, Math.floor(trendBills.length/2)).reduce((s,b)=>s+b.amount,0);
           const secondHalf = trendBills.slice(Math.floor(trendBills.length/2)).reduce((s,b)=>s+b.amount,0);
-          if (firstHalf > secondHalf * 1.15) personalityType = '節約の達人';
+          if (firstHalf > secondHalf * 1.15) personalityType = '省钱达人';
         }
 
         personalityLabel = await callDeepSeekRole('ryo', [
