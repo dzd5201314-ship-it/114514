@@ -14,6 +14,11 @@
       loading="{{parsing}}" disabled="{{!aiText || parsing}}">
       {{parsing ? '识别中...' : '识别并记账'}}
     </button>
+    <view class="ocr-divider"><text class="ocr-divider-text">或者</text></view>
+    <button class="submit-btn ocr-btn" bindtap="pickImage"
+      loading="{{parsing}}">
+      {{parsing ? '识别中...' : '📷 截图识别账单'}}
+    </button>
     <view class="ai-examples">
       <text class="example-hint">试试这些：</text>
       <text class="example" bindtap="useExample">今天午饭花了28</text>
