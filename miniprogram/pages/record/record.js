@@ -191,7 +191,7 @@ Page({
 
       await this.checkBudgetThreshold();
 
-      wx.showToast({ title: '记账成功', icon: 'success' });
+      wx.showToast({ title: '記帳完了！', icon: 'success' });
       this.setData({
         aiText: '', formAmount: '', formRemark: '',
         parsedData: null, showConfirmCard: false,

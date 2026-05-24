@@ -26,19 +26,19 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "本日の記帳"
       },
       {
         "pagePath": "pages/record/record",
-        "text": "记账"
+        "text": "記帳"
       },
       {
         "pagePath": "pages/report/report",
-        "text": "报表"
+        "text": "レポート"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "我的"
+        "text": "設定"
       }
     ]
   },
