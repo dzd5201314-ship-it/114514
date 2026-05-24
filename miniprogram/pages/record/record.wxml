@@ -44,6 +44,24 @@
       <text class="form-label">备注</text>
       <input class="form-input" value="{{parsedRemark}}" bindinput="onParsedRemarkInput" />
     </view>
+    <view class="consume-type-section">
+      <text class="section-label">消费类型</text>
+      <view class="consume-type-options">
+        <view class="consume-type {{consumeType === 'instant' ? 'selected' : ''}}"
+          bindtap="setConsumeType" data-type="instant">
+          <text>即时消费</text>
+        </view>
+        <view class="consume-type {{consumeType === 'deferred' ? 'selected' : ''}}"
+          bindtap="setConsumeType" data-type="deferred">
+          <text>延迟消费</text>
+        </view>
+      </view>
+      <picker wx:if="{{consumeType === 'deferred'}}"
+        mode="selector" range="{{deferredModeNames}}" value="{{deferredModeIndex}}"
+        bindchange="onDeferredModeChange">
+        <view class="picker">选择方式：{{deferredModeNames[deferredModeIndex] || '请选择'}}</view>
+      </picker>
+    </view>
     <view class="confirm-btns">
       <button class="btn-confirm-cancel" bindtap="cancelConfirm">取消</button>
       <button class="btn-confirm-ok" bindtap="confirmAndSubmit">确认无误，提交记账</button>

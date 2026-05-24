@@ -12,4 +12,13 @@
 .top-cat-name { font-size: 28rpx; }
 .top-cat-amount { font-size: 28rpx; font-weight: 500; }
 
+.pie-canvas { width: 260rpx; height: 260rpx; margin: 0 auto; display: block; }
+
+.chart-legend { margin-top: 16rpx; }
+.legend-item { display: flex; align-items: center; padding: 8rpx 0; }
+.legend-color { width: 24rpx; height: 24rpx; border-radius: 50%; margin-right: 12rpx; flex-shrink: 0; }
+.legend-name { flex: 1; font-size: 26rpx; }
+.legend-pct { font-size: 24rpx; color: var(--text-secondary); margin-right: 16rpx; }
+.legend-amount { font-size: 26rpx; font-weight: 500; }
+
 .advice-text { font-size: 28rpx; line-height: 1.8; color: var(--text-secondary); }

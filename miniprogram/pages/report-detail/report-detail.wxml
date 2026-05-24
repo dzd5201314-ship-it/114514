@@ -17,6 +17,19 @@
     </view>
   </view>
 
+  <view class="card" wx:if="{{report.hasChart}}">
+    <text class="section-title">消费占比</text>
+    <canvas type="2d" id="pieChart" class="pie-canvas"></canvas>
+    <view class="chart-legend">
+      <view class="legend-item" wx:for="{{report.chartData}}" wx:key="name">
+        <view class="legend-color" style="background:{{item.color}}"></view>
+        <text class="legend-name">{{item.name}}</text>
+        <text class="legend-pct">{{item.pct}}%</text>
+        <text class="legend-amount">¥{{item.amountStr}}</text>
+      </view>
+    </view>
+  </view>
+
   <view class="card" wx:if="{{report.topCategories.length > 0}}">
     <text class="section-title">支出分类 Top 5</text>
     <view class="top-cat-item" wx:for="{{report.topCategories}}" wx:key="name">

@@ -9,7 +9,7 @@
         <text class="mode-name">{{item.name}}</text>
         <text class="mode-date">每月 {{item.repayment_day}} 号还款</text>
         <text class="mode-threshold" wx:if="{{item.alert_threshold > 0}}">
-          警告阈值 ¥{{item.alert_threshold}}
+          警告阈值 ¥{{item.alert_threshold / 100}}
         </text>
       </view>
       <view class="mode-actions">

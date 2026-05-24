@@ -154,7 +154,8 @@ Page({
 
   // 从 AI 确认面板提交
   async submitBillFromAiConfirm() {
-    const { parsedAmount, parsedCategoryIdx, parsedDate, parsedRemark } = this.data;
+    const { parsedAmount, parsedCategoryIdx, parsedDate, parsedRemark,
+            consumeType, deferredModes, deferredModeIndex } = this.data;
     if (!parsedAmount || parseFloat(parsedAmount) <= 0) {
       wx.showToast({ title: '请输入有效金额', icon: 'none' });
       return;
@@ -169,8 +170,9 @@ Page({
     const amount = yuanToCents(parsedAmount);
     const categoryId = this.data.categories[parsedCategoryIdx]?._id;
     const dateStr = parsedDate;
+    const deferredId = consumeType === 'deferred' ? deferredModes[deferredModeIndex]?._id || '' : '';
 
-    await this.doSubmitBill(amount, categoryId, dateStr, parsedRemark, true, '');
+    await this.doSubmitBill(amount, categoryId, dateStr, parsedRemark, true, deferredId);
   },
 
   // 手动模式提交
