@@ -112,67 +112,6 @@ Page({
     this.setData({ parsing: false });
   },
 
-  // 截图识别：先上传到云存储，再交给云函数 OCR
-  pickImage() {
-    const that = this;
-    wx.chooseImage({
-      count: 1,
-      sizeType: ['compressed'],
-      sourceType: ['album', 'camera'],
-      success(res) {
-        that.parseOcrImage(res.tempFilePaths[0]);
-      },
-    });
-  },
-
-  parseOcrImage(filePath) {
-    this.setData({ parsing: true, showConfirmCard: false });
-
-    const cloudPath = `ocr_uploads/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.png`;
-    wx.cloud.uploadFile({
-      cloudPath,
-      filePath,
-      success: (uploadRes) => {
-        wx.cloud.callFunction({
-          name: 'ocrParse',
-          data: { cloudFileID: uploadRes.fileID },
-          success: (res) => {
-            this.setData({ parsing: false });
-            if (res.result.success) {
-              const d = res.result.data;
-              const isIncome = d.is_income === true;
-              const cats = isIncome ? this.data.incomeCategories : this.data.categories;
-              let catIdx = 0;
-              if (d.category_id) {
-                const found = cats.findIndex((c) => c._id === d.category_id);
-                if (found >= 0) catIdx = found;
-              }
-              this.setData({
-                parsedData: d,
-                showConfirmCard: true,
-                parsedAmount: (d.amount / 100).toFixed(2),
-                parsedCategoryIdx: catIdx,
-                parsedDate: d.date || this.todayStr(),
-                parsedRemark: d.remark || '',
-                parsedIsIncome: isIncome,
-              });
-            } else {
-              wx.showToast({ title: res.result.error, icon: 'none' });
-            }
-          },
-          fail: () => {
-            this.setData({ parsing: false });
-            wx.showToast({ title: '识别失败，请重试', icon: 'none' });
-          },
-        });
-      },
-      fail: () => {
-        this.setData({ parsing: false });
-        wx.showToast({ title: '图片上传失败', icon: 'none' });
-      },
-    });
-  },
-
   // 确认面板内切换类型
   setParsedType(e) {
     const isIncome = e.currentTarget.dataset.type === 'income';
