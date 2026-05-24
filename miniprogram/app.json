@@ -38,7 +38,7 @@
       },
       {
         "pagePath": "pages/report/report",
-        "text": "レポート",
+        "text": "报表",
         "iconPath": "images/tab-ryo.png",
         "selectedIconPath": "images/tab-ryo-active.png"
       },
