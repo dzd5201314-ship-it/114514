@@ -28,14 +28,20 @@ Page({
 
   async loadHistory() {
     const app = getApp();
+    if (app.globalData.loginPromise) await app.globalData.loginPromise;
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
     const res = await db.collection('ai_diaries')
       .where({ user_id: app.globalData.openid })
       .orderBy('date', 'desc').limit(20).get();
-    const history = res.data.map(d => ({
-      ...d,
-      dateStr: new Date(d.date).toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' }),
-      preview: d.content ? d.content.slice(0, 40) + '...' : '',
-    }));
+    // 排除今日日记（已在上方卡片显示）
+    const history = res.data
+      .filter(d => new Date(d.date) < todayStart)
+      .map(d => ({
+        ...d,
+        dateStr: new Date(d.date).toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' }),
+        preview: d.content ? d.content.slice(0, 40) + '...' : '',
+      }));
     this.setData({ history });
   },
 
