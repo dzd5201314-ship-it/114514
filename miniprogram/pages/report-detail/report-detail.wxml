@@ -38,6 +38,22 @@
     </view>
   </view>
 
+  <view class="card" wx:if="{{report.monthlyKeyword}}">
+    <text class="section-title">
+      <view class="avatar-dot nijika"></view>
+      今月のキーワード
+    </text>
+    <text class="keyword-text">{{report.monthlyKeyword}}</text>
+  </view>
+
+  <view class="card" wx:if="{{report.personalityLabel}}">
+    <text class="section-title">
+      <view class="avatar-dot ryo"></view>
+      消費パーソナリティ
+    </text>
+    <text class="personality-text">{{report.personalityLabel}}</text>
+  </view>
+
   <view class="card" wx:if="{{report.aiAdvice}}">
     <text class="section-title">
       <view class="avatar-dot ryo"></view>

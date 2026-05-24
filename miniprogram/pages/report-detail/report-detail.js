@@ -55,6 +55,8 @@ Page({
         periodLabel: `${new Date(r.period_start).getMonth() + 1}/${new Date(r.period_start).getDate()} - ${new Date(r.period_end).getMonth() + 1}/${new Date(r.period_end).getDate()}`,
         topCategories: (content.topCategories || []).map((c) => ({ ...c, amountStr: centsToYuan(c.amount) })),
         aiAdvice: r.ai_advice,
+        monthlyKeyword: r.content?.monthly_keyword || '',
+        personalityLabel: r.content?.personality_label || '',
         changeText, changeDirection,
         hasChart,
         chartData,

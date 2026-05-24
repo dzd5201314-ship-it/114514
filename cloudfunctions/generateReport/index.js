@@ -72,6 +72,18 @@ function callDeepSeek(messages) {
   });
 }
 
+function callDeepSeekRole(role, messages) {
+  const roleSystemPrompts = {
+    bocchi: '你是後藤ひとり（波奇酱），一个社恐但认真的女孩。说话小声、紧张、用「あの…」「…」很多。用日语汉字和假名，不用罗马音。高频日语词可以直接用。',
+    nijika: '你是伊地知虹夏，一个开朗元气的女孩。说话活泼、爱用感叹号、经常说「すごい！」「がんばって！」。用日语汉字和假名，不用罗马音。',
+    ryo: '你是山田リョウ（凉），一个冷静三无的女孩。说话简洁冷淡，开头常说「ふむ」。用日语汉字和假名，不用罗马音。',
+    kita: '你是喜多郁代，一个阳光社交的女孩。说话温暖日常、会用「〜」「♪」结尾。用日语汉字和假名，不用罗马音。',
+  };
+
+  const systemMsg = { role: 'system', content: roleSystemPrompts[role] || '' };
+  return callDeepSeek([systemMsg, ...messages], 300);
+}
+
 async function generateForUser(openid, reportType, periodStart, periodEnd, label) {
   try {
     const bills = await db.collection('bills')
@@ -127,6 +139,98 @@ async function generateForUser(openid, reportType, periodStart, periodEnd, label
     const prevTotalExpense = prevBills.data.reduce((s, b) => s + b.amount, 0);
     stats.prevTotalExpense = prevTotalExpense;
 
+    // --- AI 异常预警 ---
+    let anomalyWarning = '';
+    try {
+      const threeMonthsAgo = new Date(periodStart);
+      threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+      const oldBills = await db.collection('bills')
+        .where({
+          user_id: openid,
+          is_expense: true,
+          date: _.gte(threeMonthsAgo).and(_.lt(periodStart)),
+        }).get();
+
+      const anomalies = [];
+      for (const [catName, catAmount] of Object.entries(byCategory)) {
+        const oldByCat = oldBills.data
+          .filter(b => (catMap[b.category_id] || '其他') === catName)
+          .reduce((s, b) => s + b.amount, 0);
+        const monthlyAvg = oldByCat / 3;
+        if (monthlyAvg > 0 && catAmount > monthlyAvg * 1.3) {
+          anomalies.push({ category: catName, current: catAmount, avg: monthlyAvg });
+        }
+      }
+
+      const oldCatNames = new Set(oldBills.data.map(b => catMap[b.category_id] || '其他'));
+      const newCats = Object.keys(byCategory).filter(n => !oldCatNames.has(n));
+
+      if (anomalies.length > 0 || newCats.length > 0) {
+        let alertText = '';
+        if (anomalies.length > 0) {
+          const a = anomalies[0];
+          const pct = Math.round((a.current / a.avg - 1) * 100);
+          alertText += `「${a.category}」の支出がいつもより ${pct}% 多い…`;
+        }
+        if (newCats.length > 0) {
+          alertText += `新しい消費タイプ「${newCats.join('、')}」が登場…`;
+        }
+        anomalyWarning = await callDeepSeekRole('bocchi', [
+          { role: 'user', content: `根据以下数据，写一句紧张的消费预警（30字以内，日文假名+汉字，不用罗马音）：${alertText}` },
+        ]);
+      }
+    } catch (e) { console.error('Anomaly check failed:', e.message); }
+
+    // --- AI 月度关键词（仅月报） ---
+    let monthlyKeyword = '';
+    if (reportType === 'monthly') {
+      try {
+        const catSummary = topCategories.map(c =>
+          `${c.name}: ¥${(c.amount / 100).toFixed(0)}(${Math.round(c.amount / totalExpense * 100)}%)`).join(', ');
+        monthlyKeyword = await callDeepSeekRole('nijika', [
+          { role: 'user', content: `根据本月消费数据写一句元气满满的月度总结（40字以内，日文假名+汉字，像年度听歌报告风格，不用罗马音）：总支出¥${(totalExpense/100).toFixed(0)}，Top分类：${catSummary}，对比上期${prevTotalExpense > totalExpense ? '减少' : '增加'}` },
+        ]);
+      } catch (e) { console.error('Keyword gen failed:', e.message); }
+    }
+
+    // --- AI 消费人格分析（仅月报） ---
+    let personalityLabel = '';
+    if (reportType === 'monthly') {
+      try {
+        const threeMonthsAgo2 = new Date(periodStart);
+        threeMonthsAgo2.setMonth(threeMonthsAgo2.getMonth() - 2);
+        const threeMonthBills = await db.collection('bills')
+          .where({
+            user_id: openid, is_expense: true,
+            date: _.gte(threeMonthsAgo2).and(_.lte(periodEnd)),
+          }).get();
+
+        const total3m = threeMonthBills.data.reduce((s, b) => s + b.amount, 0);
+        const shopAmt = threeMonthBills.data.filter(b => (catMap[b.category_id]||'') === '购物').reduce((s,b)=>s+b.amount,0);
+        const foodAmt = threeMonthBills.data.filter(b => (catMap[b.category_id]||'') === '餐饮').reduce((s,b)=>s+b.amount,0);
+        const socialAmt = threeMonthBills.data.filter(b => ['人情','娱乐'].includes(catMap[b.category_id]||'')).reduce((s,b)=>s+b.amount,0);
+        const shopPct = total3m > 0 ? shopAmt / total3m : 0;
+        const foodPct = total3m > 0 ? foodAmt / total3m : 0;
+        const socialPct = total3m > 0 ? socialAmt / total3m : 0;
+
+        let personalityType = 'バランス上手';
+        if (shopPct > 0.3) personalityType = '衝動買い戦士';
+        else if (socialPct > 0.25) personalityType = '社交キング';
+        else if (foodPct > 0.35) personalityType = 'デリバリー依存症';
+
+        const trendBills = threeMonthBills.data.sort((a,b) => new Date(a.date) - new Date(b.date));
+        if (trendBills.length >= 2) {
+          const firstHalf = trendBills.slice(0, Math.floor(trendBills.length/2)).reduce((s,b)=>s+b.amount,0);
+          const secondHalf = trendBills.slice(Math.floor(trendBills.length/2)).reduce((s,b)=>s+b.amount,0);
+          if (firstHalf > secondHalf * 1.15) personalityType = '節約の達人';
+        }
+
+        personalityLabel = await callDeepSeekRole('ryo', [
+          { role: 'user', content: `写一句冷淡的消费人格分析（30字以内，日文假名+汉字，不用罗马音）：人格类型是「${personalityType}」` },
+        ]);
+      } catch (e) { console.error('Personality failed:', e.message); }
+    }
+
     // AI advice
     let aiAdvice = '';
     try {
@@ -146,6 +250,14 @@ ${deferredTotal > 0 ? `延迟消费：¥${(deferredTotal / 100).toFixed(2)}（�
       ]);
     } catch (err) {
       aiAdvice = 'AI 建议暂时不可用';
+    }
+
+    stats.anomaly_warning = anomalyWarning;
+    stats.monthly_keyword = monthlyKeyword;
+    stats.personality_label = personalityLabel;
+
+    if (anomalyWarning) {
+      aiAdvice = anomalyWarning + '\n\n' + aiAdvice;
     }
 
     await db.collection('reports').add({

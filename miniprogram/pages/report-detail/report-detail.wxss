@@ -31,5 +31,9 @@
 }
 .avatar-dot.ryo { background: var(--ryo-blue); }
 .avatar-dot.bocchi { background: var(--bocchi-pink); }
+.avatar-dot.nijika { background: var(--nijika-yellow); }
+
+.keyword-text { font-size: 30rpx; line-height: 1.8; color: var(--text-primary); }
+.personality-text { font-size: 28rpx; line-height: 1.8; color: var(--text-secondary); }
 
 .advice-text { font-size: 28rpx; line-height: 1.8; color: var(--text-secondary); }
