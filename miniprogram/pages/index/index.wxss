@@ -105,6 +105,13 @@ page { --border: rgba(233, 82, 149, 0.35); }
 .badge { background: var(--danger); color: #fff; border-radius: 50%; width: 40rpx; height: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 22rpx; margin-right: 12rpx; }
 .arrow { margin-left: auto; color: var(--text-hint); }
 
+.goal-card { text-align: center; }
+.goal-mini-ring-area { position: relative; width: 80rpx; height: 80rpx; margin: 0 auto 8rpx; }
+.goal-mini-canvas { width: 80rpx; height: 80rpx; }
+.goal-mini-pct { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 22rpx; font-weight: 700; color: var(--nijika-yellow); }
+.goal-mini-name { font-size: 26rpx; font-weight: 500; display: block; }
+.goal-mini-amount { font-size: 22rpx; color: var(--text-hint); display: block; }
+
 .diary-entry {
   margin-top: 8rpx;
   font-size: 24rpx;

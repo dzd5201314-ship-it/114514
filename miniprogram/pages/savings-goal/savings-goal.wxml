@@ -1,0 +1,39 @@
+<view class="container">
+  <image class="page-bg" src="/images/bg-nijika.png" mode="aspectFill" />
+  <view class="page-content">
+
+  <view class="card" wx:if="{{!goal}}">
+    <text class="section-title">新しい目標</text>
+    <view class="form-group">
+      <text class="form-label">目標名</text>
+      <input class="form-input" placeholder="例：日本旅行の資金" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">目標金額（元）</text>
+      <input class="form-input" placeholder="例：5000" value="{{targetAmount}}" bindinput="onTargetInput" type="digit" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">截止日期</text>
+      <picker mode="date" value="{{deadline}}" bindchange="onDeadlineChange">
+        <view class="picker">{{deadline || '请选择'}}</view>
+      </picker>
+    </view>
+    <button class="save-btn" bindtap="createGoal">目標を設定</button>
+  </view>
+
+  <view class="card" wx:if="{{goal}}">
+    <text class="section-title">{{goal.name}}</text>
+    <view class="goal-ring-area">
+      <canvas type="2d" id="goalRing" class="goal-ring-canvas"></canvas>
+      <view class="goal-ring-text">
+        <text class="goal-ring-pct">{{goalPct}}%</text>
+      </view>
+    </view>
+    <text class="goal-detail">¥{{goalCurrentStr}} / ¥{{goalTargetStr}}</text>
+    <text class="goal-weekly">毎週貯金目標：¥{{goalWeeklyStr}}</text>
+    <text class="goal-deadline">締切：{{goalDeadlineStr}}</text>
+    <button class="delete-btn" bindtap="deleteGoal">目標を削除</button>
+  </view>
+
+  </view>
+</view>

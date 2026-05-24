@@ -260,6 +260,32 @@ ${deferredTotal > 0 ? `延迟消费：¥${(deferredTotal / 100).toFixed(2)}（�
       aiAdvice = anomalyWarning + '\n\n' + aiAdvice;
     }
 
+    // --- Savings goal tracking ---
+    let goalProgressMsg = '';
+    try {
+      const goal = await db.collection('savings_goals').where({ user_id: openid }).orderBy('created_at', 'desc').limit(1).get();
+      if (goal.data.length > 0) {
+        const g = goal.data[0];
+        const weekSaving = totalIncome - totalExpense;
+        const newTotal = (g.current_amount || 0) + Math.max(0, weekSaving);
+        await db.collection('savings_goals').doc(g._id).update({ data: { current_amount: newTotal } });
+
+        if (weekSaving >= (g.weekly_target || 0)) {
+          goalProgressMsg = await callDeepSeekRole('nijika', [
+            { role: 'user', content: `写一句鼓励的话（20字以内，日文假名+汉字，不用罗马音）：本周存了¥${(weekSaving/100).toFixed(0)}，达到目标¥${((g.weekly_target||0)/100).toFixed(0)}` },
+          ]);
+        } else {
+          goalProgressMsg = await callDeepSeekRole('nijika', [
+            { role: 'user', content: `写一句鼓励的话（20字以内，日文假名+汉字，不用罗马音）：本周只存了¥${(weekSaving/100).toFixed(0)}，目标¥${((g.weekly_target||0)/100).toFixed(0)}，但别灰心` },
+          ]);
+        }
+      }
+    } catch (e) { console.error('Goal check failed:', e.message); }
+
+    if (goalProgressMsg) {
+      aiAdvice = (aiAdvice || '') + '\n\n💰 ' + goalProgressMsg;
+    }
+
     await db.collection('reports').add({
       data: {
         user_id: openid, _openid: openid, type: reportType,

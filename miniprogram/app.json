@@ -10,6 +10,7 @@
     "pages/categories/categories",
     "pages/deferred-modes/deferred-modes",
     "pages/budget/budget",
+    "pages/savings-goal/savings-goal",
     "pages/bill-edit/bill-edit",
     "pages/diary/diary"
   ],

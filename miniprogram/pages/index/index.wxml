@@ -34,6 +34,15 @@
     <text class="budget-amount-center">{{budgetSpentStr}} / {{budgetTotalStr}}</text>
   </view>
 
+  <view class="goal-card card" wx:if="{{goal}}">
+    <view class="goal-mini-ring-area">
+      <canvas type="2d" id="goalMiniRing" class="goal-mini-canvas"></canvas>
+      <text class="goal-mini-pct">{{goalPct}}%</text>
+    </view>
+    <text class="goal-mini-name">{{goal.name}}</text>
+    <text class="goal-mini-amount">¥{{goalCurrentStr}} / ¥{{goalTargetStr}}</text>
+  </view>
+
   <view class="category-budgets card" wx:if="{{categoryBudgets.length > 0}}">
     <text class="section-title">分类预算</text>
     <view class="cat-budget-item" wx:for="{{categoryBudgets}}" wx:key="_id">

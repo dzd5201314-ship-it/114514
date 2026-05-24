@@ -11,6 +11,7 @@ Page({
     budgetSpentStr: '',
     budgetTotalStr: '',
     budgetRemainStr: '',
+    goal: null, goalPct: 0, goalCurrentStr: '', goalTargetStr: '',
     categoryBudgets: [],
     recentBills: [],
     unreadCount: 0,
@@ -29,6 +30,7 @@ Page({
       this.loadProfile(),
       this.loadMonthStats(start, end),
       this.loadBudget(now),
+      this.loadGoal(),
       this.loadCategoryBudgets(start, end),
       this.loadRecentBills(),
       this.loadUnreadCount(),
@@ -180,6 +182,38 @@ Page({
         ctx.lineCap = 'round';
         ctx.stroke();
       });
+  },
+
+  async loadGoal() {
+    const app = getApp();
+    const res = await wx.cloud.callFunction({ name: 'savingsGoal', data: { action: 'get' } });
+    if (res.result.success && res.result.data) {
+      const g = res.result.data;
+      const pct = g.target_amount > 0 ? Math.min(100, Math.round(g.current_amount / g.target_amount * 100)) : 0;
+      this.setData({
+        goal: g, goalPct: pct,
+        goalCurrentStr: formatMoney(g.current_amount),
+        goalTargetStr: formatMoney(g.target_amount),
+      });
+      if (pct > 0) setTimeout(() => {
+        const query = wx.createSelectorQuery();
+        query.select('#goalMiniRing').fields({ node: true, size: true }).exec((res) => {
+          if (!res[0]?.node) return;
+          const canvas = res[0].node;
+          const ctx = canvas.getContext('2d');
+          const dpr = wx.getSystemInfoSync().pixelRatio;
+          const size = 80;
+          canvas.width = size * dpr; canvas.height = size * dpr;
+          ctx.scale(dpr, dpr);
+          const cx = 40, cy = 40, r = 32;
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.lineWidth = 6; ctx.strokeStyle = '#F0E0E8'; ctx.stroke();
+          const end = -Math.PI/2 + Math.PI*2*Math.min(pct,100)/100;
+          ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI/2, end);
+          ctx.lineWidth = 6; ctx.strokeStyle = '#F5A623'; ctx.lineCap = 'round'; ctx.stroke();
+        });
+      }, 300);
+    }
   },
 
   goNotifications() {
