@@ -91,4 +91,8 @@ page { --border: rgba(245, 166, 35, 0.35); }
   background: var(--nijika-yellow); color: #fff; border-radius: 48rpx;
   padding: 16rpx 0; text-align: center;
 }
+.submit-btn[disabled] {
+  background: rgba(255,255,255,0.06); color: var(--text-hint);
+  border: 3rpx solid var(--border);
+}
 .main-submit-btn { margin-top: 24rpx; }
