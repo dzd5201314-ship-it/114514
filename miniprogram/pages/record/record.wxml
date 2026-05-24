@@ -1,7 +1,6 @@
 <view class="container">
   <view class="mode-tabs">
     <view class="tab {{mode === 'ai' ? 'active' : ''}}" bindtap="switchMode" data-mode="ai">AI识别</view>
-    <view class="tab {{mode === 'voice' ? 'active' : ''}}" bindtap="switchMode" data-mode="voice">语音</view>
     <view class="tab {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">手动</view>
   </view>
 
@@ -66,21 +65,6 @@
       <button class="btn-confirm-cancel" bindtap="cancelConfirm">取消</button>
       <button class="btn-confirm-ok" bindtap="confirmAndSubmit">确认无误，提交记账</button>
     </view>
-  </view>
-
-  <!-- 语音模式 -->
-  <view class="mode-panel" wx:if="{{mode === 'voice'}}">
-    <view class="voice-area">
-      <view class="voice-btn {{recording ? 'recording' : ''}}"
-        bindtouchstart="startRecord" bindtouchend="stopRecord">
-        <text>{{recording ? '松开结束' : '按住说话'}}</text>
-      </view>
-      <text class="voice-status" wx:if="{{voiceText}}">识别结果：{{voiceText}}</text>
-    </view>
-    <button class="submit-btn" bindtap="parseVoiceText"
-      loading="{{parsing}}" disabled="{{!voiceText || parsing}}">
-      {{parsing ? '识别中...' : '确认并记账'}}
-    </button>
   </view>
 
   <!-- 手动模式 -->

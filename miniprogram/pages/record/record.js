@@ -1,5 +1,5 @@
 const db = wx.cloud.database();
-const { centsToYuan, yuanToCents } = require('../../utils/format');
+const { yuanToCents } = require('../../utils/format');
 const { calcStreak } = require('../../utils/streak');
 
 Page({
@@ -8,8 +8,6 @@ Page({
     parsing: false,
     submitting: false,
     aiText: '',
-    recording: false,
-    voiceText: '',
     formAmount: '',
     formDate: '',
     formRemark: '',
@@ -27,45 +25,15 @@ Page({
     deferredModeNames: [],
     deferredModes: [],
     deferredModeIndex: 0,
-    recorderManager: null,
   },
 
   onLoad() {
-    this.setData({ recorderManager: wx.getRecorderManager() });
-    this.setupRecorder();
     this.setData({ formDate: this.todayStr() });
   },
 
   onShow() {
     this.loadCategories();
     this.loadDeferredModes();
-  },
-
-  setupRecorder() {
-    const rm = this.data.recorderManager;
-    rm.onStop((res) => {
-      this.setData({ recording: false });
-      if (res.duration < 500) {
-        wx.showToast({ title: '录音时间太短', icon: 'none' });
-        return;
-      }
-      wx.showToast({ title: '语音记账将在后续版本支持', icon: 'none' });
-    });
-  },
-
-  startRecord() {
-    this.setData({ recording: true });
-    this.data.recorderManager.start({
-      duration: 60000,
-      sampleRate: 16000,
-      numberOfChannels: 1,
-      encodeBitRate: 48000,
-      format: 'mp3',
-    });
-  },
-
-  stopRecord() {
-    this.data.recorderManager.stop();
   },
 
   async loadCategories() {
@@ -109,9 +77,7 @@ Page({
       });
       if (res.result.success) {
         const d = res.result.data;
-        // 金额从分转回元显示
         const amountYuan = (d.amount / 100).toFixed(2);
-        // 找匹配分类的索引
         let catIdx = 0;
         if (d.category_id) {
           const found = this.data.categories.findIndex((c) => c._id === d.category_id);
@@ -136,23 +102,19 @@ Page({
     this.setData({ parsing: false });
   },
 
-  // 确认面板内的编辑操作
   onParsedAmountInput(e) { this.setData({ parsedAmount: e.detail.value }); },
   onParsedCategoryChange(e) { this.setData({ parsedCategoryIdx: parseInt(e.detail.value) }); },
   onParsedDateChange(e) { this.setData({ parsedDate: e.detail.value }); },
   onParsedRemarkInput(e) { this.setData({ parsedRemark: e.detail.value }); },
 
-  // 取消确认
   cancelConfirm() {
     this.setData({ showConfirmCard: false, parsedData: null });
   },
 
-  // 用户在确认面板点击确认提交
   async confirmAndSubmit() {
     await this.submitBillFromAiConfirm();
   },
 
-  // 从 AI 确认面板提交
   async submitBillFromAiConfirm() {
     const { parsedAmount, parsedCategoryIdx, parsedDate, parsedRemark,
             consumeType, deferredModes, deferredModeIndex } = this.data;
@@ -175,7 +137,6 @@ Page({
     await this.doSubmitBill(amount, categoryId, dateStr, parsedRemark, true, deferredId);
   },
 
-  // 手动模式提交
   async submitBill() {
     const { formAmount, formRemark, formDate, categories, categoryIndex, isExpense,
             consumeType, deferredModes, deferredModeIndex } = this.data;
@@ -197,7 +158,6 @@ Page({
     await this.doSubmitBill(amount, categoryId, formDate, formRemark, isExpense, deferredId);
   },
 
-  // 统一提交逻辑
   async doSubmitBill(amount, categoryId, dateStr, remark, isExpense, deferredModeId) {
     const app = getApp();
     const recordData = {
@@ -216,7 +176,6 @@ Page({
     try {
       await db.collection('bills').add({ data: recordData });
 
-      // Update streak
       const profileRes = await db.collection('user_profile')
         .where({ user_id: app.globalData.openid }).get();
       if (profileRes.data.length > 0) {
@@ -234,33 +193,13 @@ Page({
 
       wx.showToast({ title: '记账成功', icon: 'success' });
       this.setData({
-        aiText: '', voiceText: '', formAmount: '', formRemark: '',
+        aiText: '', formAmount: '', formRemark: '',
         parsedData: null, showConfirmCard: false,
       });
     } catch {
       wx.showToast({ title: '记账失败，请重试', icon: 'none' });
     }
     this.setData({ submitting: false });
-  },
-
-  async parseVoiceText() {
-    this.setData({ parsing: true });
-    try {
-      const res = await wx.cloud.callFunction({
-        name: 'aiParse',
-        data: { input: this.data.voiceText, type: 'text' },
-      });
-      if (res.result.success) {
-        this.setData({ parsedData: res.result.data });
-      } else {
-        wx.showToast({ title: res.result.error, icon: 'none' });
-        this.setData({ mode: 'manual' });
-      }
-    } catch {
-      wx.showToast({ title: 'AI 服务暂不可用', icon: 'none' });
-      this.setData({ mode: 'manual' });
-    }
-    this.setData({ parsing: false });
   },
 
   onAmountInput(e) { this.setData({ formAmount: e.detail.value }); },
