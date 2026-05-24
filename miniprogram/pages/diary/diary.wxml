@@ -23,10 +23,13 @@
     </view>
   </view>
 
-  <text class="section-title" wx:if="{{history.length > 0}}" style="margin-top:24rpx">過去の日記</text>
+  <text class="section-title" style="margin-top:24rpx">過去の日記</text>
   <view class="card" wx:for="{{history}}" wx:key="_id" bindtap="viewDiary" data-id="{{item._id}}">
     <text class="diary-date">{{item.dateStr}}</text>
     <text class="diary-preview">{{item.preview}}</text>
+  </view>
+  <view class="card" wx:if="{{history.length === 0}}">
+    <text class="diary-hint">まだありません。改天记账后再来生成日记吧〜</text>
   </view>
 
   </view>
