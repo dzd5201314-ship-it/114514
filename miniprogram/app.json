@@ -26,19 +26,27 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "本日の記帳"
+        "text": "本日の記帳",
+        "iconPath": "images/tab-bocchi.png",
+        "selectedIconPath": "images/tab-bocchi-active.png"
       },
       {
         "pagePath": "pages/record/record",
-        "text": "記帳"
+        "text": "記帳",
+        "iconPath": "images/tab-nijika.png",
+        "selectedIconPath": "images/tab-nijika-active.png"
       },
       {
         "pagePath": "pages/report/report",
-        "text": "レポート"
+        "text": "レポート",
+        "iconPath": "images/tab-ryo.png",
+        "selectedIconPath": "images/tab-ryo-active.png"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "設定"
+        "text": "設定",
+        "iconPath": "images/tab-kita.png",
+        "selectedIconPath": "images/tab-kita-active.png"
       }
     ]
   },

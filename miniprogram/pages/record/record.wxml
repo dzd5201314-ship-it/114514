@@ -1,4 +1,6 @@
 <view class="container">
+  <image class="page-bg" src="/images/bg-nijika.png" mode="aspectFill" />
+  <view class="page-content">
   <view class="mode-tabs">
     <view class="tab {{mode === 'ai' ? 'active' : ''}}" bindtap="switchMode" data-mode="ai">AI识别</view>
     <view class="tab {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">手动</view>
@@ -122,4 +124,5 @@
   <button class="main-submit-btn" bindtap="submitBill"
     wx:if="{{mode === 'manual'}}"
     disabled="{{submitting}}" loading="{{submitting}}">確認</button>
+  </view>
 </view>

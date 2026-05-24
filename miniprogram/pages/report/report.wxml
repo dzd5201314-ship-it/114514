@@ -1,4 +1,6 @@
 <view class="container">
+  <image class="page-bg" src="/images/bg-ryo.png" mode="aspectFill" />
+  <view class="page-content">
   <view class="action-cards">
     <view class="action-card" bindtap="goCompare">
       <text class="action-title">分类纵向对比</text>
@@ -23,5 +25,6 @@
 
   <view class="empty" wx:if="{{reports.length === 0}}">
     <text class="empty-text">暂无报告，系统将在周日和月末自动生成</text>
+  </view>
   </view>
 </view>
