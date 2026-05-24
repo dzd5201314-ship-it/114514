@@ -1,6 +1,12 @@
 @import "../../app.wxss";
 
-.streak-card { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); text-align: center; padding: 20rpx; }
+.streak-card {
+  background: linear-gradient(135deg, var(--bocchi-light), #FFFFFF);
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(233, 82, 149, 0.06);
+}
 .streak-text { font-size: 28rpx; color: #E65100; }
 .streak-num { font-size: 40rpx; font-weight: 700; }
 
@@ -51,7 +57,7 @@
 
 .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
 
-.bill-item { display: flex; justify-content: space-between; padding: 20rpx 0; border-bottom: 1rpx solid var(--border); }
+.bill-item { display: flex; justify-content: space-between; padding: 20rpx 0; }
 .bill-left { flex: 1; }
 .bill-category { font-size: 30rpx; }
 .bill-remark { font-size: 24rpx; color: var(--text-hint); display: block; margin-top: 4rpx; }
@@ -62,6 +68,16 @@
 .bill-date { font-size: 22rpx; color: var(--text-hint); }
 
 .empty { text-align: center; padding: 40rpx 0; color: var(--text-hint); }
+.empty-icon-circle {
+  width: 100rpx;
+  height: 100rpx;
+  border: 3rpx dashed var(--text-hint);
+  border-radius: 50%;
+  margin: 0 auto 16rpx;
+  opacity: 0.5;
+}
+
+.item-hover { background: rgba(233,82,149,0.04); }
 
 .notification-entry {
   position: fixed; bottom: 100rpx; left: 40rpx; right: 40rpx;

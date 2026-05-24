@@ -39,7 +39,10 @@
   </view>
 
   <view class="card" wx:if="{{report.aiAdvice}}">
-    <text class="section-title">AI 消费建议</text>
+    <text class="section-title">
+      <view class="avatar-dot ryo"></view>
+      AI 消費アドバイス
+    </text>
     <text class="advice-text">{{report.aiAdvice}}</text>
   </view>
 </view>

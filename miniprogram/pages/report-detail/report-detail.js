@@ -2,9 +2,8 @@ const db = wx.cloud.database();
 const { centsToYuan } = require('../../utils/format');
 
 const CHART_COLORS = [
-  '#FF6B6B', '#4ECDC4', '#FFD93D', '#6C5CE7', '#A29BFE',
+  '#E95295', '#F5A623', '#5B8DEF', '#E85D75', '#A29BFE',
   '#FD79A8', '#00CEC9', '#FDCB6E', '#74B9FF', '#55EFC4',
-  '#E17055', '#00B894', '#E84393', '#0984E3', '#636E72',
 ];
 
 Page({

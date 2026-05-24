@@ -61,7 +61,8 @@
       </view>
     </view>
     <view class="empty" wx:if="{{recentBills.length === 0}}">
-      <text class="empty-text">暂无记账记录</text>
+      <view class="empty-icon-circle"></view>
+      <text class="empty-text">まだ記録がない…</text>
     </view>
   </view>
 
