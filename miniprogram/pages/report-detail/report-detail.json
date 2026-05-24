@@ -1,1 +1,4 @@
-{ "usingComponents": {} }
+{
+  "usingComponents": {},
+  "navigationBarBackgroundColor": "#C73E7A"
+}

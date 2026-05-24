@@ -1,1 +1,5 @@
-{ "usingComponents": {} }
+{
+  "usingComponents": {},
+  "navigationBarBackgroundColor": "#CC4060",
+  "navigationBarTitleText": "設定"
+}

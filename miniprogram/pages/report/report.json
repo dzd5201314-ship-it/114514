@@ -1,4 +1,5 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "报表"
+  "navigationBarBackgroundColor": "#3D6FCC",
+  "navigationBarTitleText": "レポート"
 }

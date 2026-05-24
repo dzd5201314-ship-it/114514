@@ -1,4 +1,5 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "编辑账单"
+  "navigationBarTitleText": "编辑账单",
+  "navigationBarBackgroundColor": "#C73E7A"
 }

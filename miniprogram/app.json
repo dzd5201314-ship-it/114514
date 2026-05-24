@@ -13,14 +13,14 @@
     "pages/bill-edit/bill-edit"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#4CAF50",
-    "navigationBarTitleText": "收支助手",
+    "navigationBarBackgroundColor": "#C73E7A",
+    "navigationBarTitleText": "本日の記帳",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#f5f5f5"
+    "backgroundColor": "#FFFAF5"
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#4CAF50",
+    "selectedColor": "#E95295",
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [

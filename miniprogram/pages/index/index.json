@@ -1,5 +1,6 @@
 {
   "usingComponents": {},
   "enablePullDownRefresh": true,
-  "navigationBarTitleText": "收支助手"
+  "navigationBarBackgroundColor": "#C73E7A",
+  "navigationBarTitleText": "本日の記帳"
 }

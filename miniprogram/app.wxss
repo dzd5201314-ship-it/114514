@@ -1,13 +1,35 @@
 page {
-  --primary: #4CAF50;
-  --danger: #f44336;
-  --warning: #ff9800;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-hint: #999999;
-  --bg: #f5f5f5;
-  --card-bg: #ffffff;
-  --border: #e8e8e8;
+  /* 四人四色 */
+  --bocchi-pink: #E95295;
+  --nijika-yellow: #F5A623;
+  --ryo-blue: #5B8DEF;
+  --kita-red: #E85D75;
+
+  /* 深色变体（导航栏用） */
+  --bocchi-dark: #C73E7A;
+  --nijika-dark: #D4891A;
+  --ryo-dark: #3D6FCC;
+  --kita-dark: #CC4060;
+
+  /* 角色浅色背景 */
+  --bocchi-light: #FFF0F5;
+  --nijika-light: #FFF8ED;
+  --ryo-light: #F0F5FF;
+  --kita-light: #FFF0F4;
+
+  /* 中性色（全局统一） */
+  --text-primary: #3D2C35;
+  --text-secondary: #8C7A84;
+  --text-hint: #BFA8B4;
+  --bg: #FFFAF5;
+  --card-bg: #FFFFFF;
+  --border: #F0E0E8;
+
+  /* 语义映射 */
+  --primary: var(--bocchi-pink);
+  --danger: var(--kita-red);
+  --warning: var(--nijika-yellow);
+
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   color: var(--text-primary);
   background: var(--bg);

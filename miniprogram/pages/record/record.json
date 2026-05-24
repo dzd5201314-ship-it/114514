@@ -1,4 +1,5 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "记账"
+  "navigationBarBackgroundColor": "#D4891A",
+  "navigationBarTitleText": "記帳"
 }
