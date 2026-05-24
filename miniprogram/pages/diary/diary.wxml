@@ -14,15 +14,16 @@
     <text class="section-title">
       <view class="avatar-dot kita"></view>
       {{diaryDate}}
+      <text class="back-today" wx:if="{{viewingHistory}}" bindtap="showToday">← 戻る</text>
     </text>
     <text class="diary-content">{{diary.content}}</text>
     <view class="diary-meta">
-      <text class="diary-expense">今日支出 ¥{{diaryExpense}}</text>
+      <text class="diary-expense">今日支出 {{diaryExpense}}</text>
     </view>
   </view>
 
   <text class="section-title" wx:if="{{history.length > 0}}" style="margin-top:24rpx">過去の日記</text>
-  <view class="card" wx:for="{{history}}" wx:key="_id">
+  <view class="card" wx:for="{{history}}" wx:key="_id" bindtap="viewDiary" data-id="{{item._id}}">
     <text class="diary-date">{{item.dateStr}}</text>
     <text class="diary-preview">{{item.preview}}</text>
   </view>

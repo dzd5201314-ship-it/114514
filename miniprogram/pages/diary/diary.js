@@ -2,7 +2,7 @@ const db = wx.cloud.database();
 const { formatMoney } = require('../../utils/format');
 
 Page({
-  data: { diary: null, diaryDate: '', diaryExpense: '', history: [], loading: false },
+  data: { diary: null, diaryDate: '', diaryExpense: '', history: [], loading: false, viewingHistory: false },
 
   onShow() { this.loadHistory(); this.loadToday(); },
 
@@ -20,6 +20,7 @@ Page({
         diary: d,
         diaryDate: `${today.getMonth() + 1}月${today.getDate()}日`,
         diaryExpense: formatMoney(d.total_expense || 0),
+        viewingHistory: false,
       });
     }
   },
@@ -37,6 +38,25 @@ Page({
     this.setData({ history });
   },
 
+  async viewDiary(e) {
+    const id = e.currentTarget.dataset.id;
+    const res = await db.collection('ai_diaries').doc(id).get();
+    if (res.data) {
+      const d = res.data;
+      const dt = new Date(d.date);
+      this.setData({
+        diary: d,
+        diaryDate: `${dt.getMonth() + 1}月${dt.getDate()}日`,
+        diaryExpense: formatMoney(d.total_expense || 0),
+        viewingHistory: true,
+      });
+    }
+  },
+
+  showToday() {
+    this.loadToday();
+  },
+
   async generateDiary() {
     this.setData({ loading: true });
     try {
@@ -48,6 +68,7 @@ Page({
           diary: d,
           diaryDate: `${t.getMonth() + 1}月${t.getDate()}日`,
           diaryExpense: formatMoney(d.total_expense || 0),
+          viewingHistory: false,
         });
         wx.showToast({ title: '日記ができた！', icon: 'success' });
         this.loadHistory();
