@@ -18,6 +18,7 @@
     <view class="report-header">
       <text class="report-type {{item.type}}">{{item.type === 'weekly' ? '周报' : '月报'}}</text>
       <text class="report-period">{{item.periodLabel}}</text>
+      <text class="report-delete" catchtap="deleteReport" data-id="{{item._id}}">削除</text>
     </view>
     <text class="report-summary">总支出 ¥{{item.expenseStr}}</text>
     <text class="report-date">{{item.timeStr}}</text>

@@ -46,6 +46,19 @@ Page({
     }
   },
 
+  async deleteReport(e) {
+    const id = e.currentTarget.dataset.id;
+    const res = await wx.showModal({ title: '削除確認', content: '删除这份报告？不会影响账单数据。' });
+    if (!res.confirm) return;
+    try {
+      await db.collection('reports').doc(id).remove();
+      wx.showToast({ title: '已删除', icon: 'success' });
+      this.loadReports();
+    } catch {
+      wx.showToast({ title: '删除失败', icon: 'none' });
+    }
+  },
+
   formatTime(date) {
     const d = new Date(date);
     return `${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;

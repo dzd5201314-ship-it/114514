@@ -194,6 +194,9 @@ Page({
     try {
       await db.collection('bills').add({ data: recordData });
 
+      // 作废覆盖该日期的旧报告
+      this.invalidateReports(dateStr);
+
       const profileRes = await db.collection('user_profile')
         .where({ user_id: app.globalData.openid }).get();
       if (profileRes.data.length > 0) {
@@ -218,6 +221,20 @@ Page({
       wx.showToast({ title: '记账失败，请重试', icon: 'none' });
     }
     this.setData({ submitting: false });
+  },
+
+  async invalidateReports(billDate) {
+    const app = getApp();
+    const d = new Date(billDate);
+    const res = await db.collection('reports')
+      .where({
+        user_id: app.globalData.openid,
+        period_start: db.command.lte(d),
+        period_end: db.command.gte(d),
+      }).get();
+    if (res.data.length > 0) {
+      await Promise.all(res.data.map(r => db.collection('reports').doc(r._id).remove()));
+    }
   },
 
   onAmountInput(e) { this.setData({ formAmount: e.detail.value }); },

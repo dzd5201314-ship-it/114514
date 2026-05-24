@@ -34,6 +34,7 @@ page { --border: rgba(91, 141, 239, 0.35); }
 .report-type.weekly { background: #E3F2FD; color: #1976D2; }
 .report-type.monthly { background: #F3E5F5; color: #7B1FA2; }
 .report-period { font-size: 24rpx; color: var(--text-hint); }
+.report-delete { font-size: 22rpx; color: var(--kita-red); padding: 4rpx 8rpx; }
 .report-summary { font-size: 30rpx; font-weight: 500; display: block; }
 .report-date { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; display: block; }
 

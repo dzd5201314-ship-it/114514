@@ -93,6 +93,7 @@ Page({
           updated_at: new Date(),
         },
       });
+      await this.invalidateReports(dateStr);
       wx.showToast({ title: '修改成功', icon: 'success' });
       setTimeout(() => wx.navigateBack(), 1000);
     } catch {
@@ -111,12 +112,29 @@ Page({
 
     try {
       await db.collection('bills').doc(this.data.billId).remove();
+      await this.invalidateReports(this.data.dateStr);
       wx.showToast({ title: '已删除', icon: 'success' });
       setTimeout(() => {
         wx.navigateBack();
       }, 1000);
     } catch {
       wx.showToast({ title: '删除失败', icon: 'none' });
+    }
+  },
+
+  async invalidateReports(billDate) {
+    const app = getApp();
+    const d = new Date(billDate);
+    // 查找覆盖该日期的所有报告
+    const res = await db.collection('reports')
+      .where({
+        user_id: app.globalData.openid,
+        period_start: db.command.lte(d),
+        period_end: db.command.gte(d),
+      }).get();
+    if (res.data.length > 0) {
+      const ids = res.data.map(r => r._id);
+      await Promise.all(ids.map(id => db.collection('reports').doc(id).remove()));
     }
   },
 
