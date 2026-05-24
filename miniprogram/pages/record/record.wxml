@@ -8,7 +8,7 @@
 
   <!-- AI 文本模式 -->
   <view class="mode-panel" wx:if="{{mode === 'ai'}}">
-    <textarea class="ai-input" placeholder="说说你的消费，如：今天打车花了30元"
+    <textarea class="ai-input" placeholder="说说你的消费或收入，如：今天午饭花了28 / 工资到账8000"
       value="{{aiText}}" bindinput="onAiTextInput" auto-height />
     <button class="submit-btn" bindtap="parseAiText"
       loading="{{parsing}}" disabled="{{!aiText || parsing}}">
@@ -17,8 +17,8 @@
     <view class="ai-examples">
       <text class="example-hint">试试这些：</text>
       <text class="example" bindtap="useExample">今天午饭花了28</text>
+      <text class="example" bindtap="useExample">工资到账8000</text>
       <text class="example" bindtap="useExample">昨天买衣服花了299</text>
-      <text class="example" bindtap="useExample">充了100话费</text>
     </view>
   </view>
 
@@ -30,9 +30,19 @@
       <input class="form-input" value="{{parsedAmount}}" bindinput="onParsedAmountInput" type="digit" />
     </view>
     <view class="form-group">
+      <text class="form-label">类型</text>
+      <view class="type-switch">
+        <view class="type-btn {{!parsedIsIncome ? 'active expense' : ''}}" bindtap="setParsedType" data-type="expense">支出</view>
+        <view class="type-btn {{parsedIsIncome ? 'active income' : ''}}" bindtap="setParsedType" data-type="income">收入</view>
+      </view>
+    </view>
+    <view class="form-group">
       <text class="form-label">分类</text>
-      <picker mode="selector" range="{{categoryNames}}" value="{{parsedCategoryIdx}}" bindchange="onParsedCategoryChange">
+      <picker wx:if="{{!parsedIsIncome}}" mode="selector" range="{{categoryNames}}" value="{{parsedCategoryIdx}}" bindchange="onParsedCategoryChange">
         <view class="picker">{{categoryNames[parsedCategoryIdx] || '请选择'}}</view>
+      </picker>
+      <picker wx:if="{{parsedIsIncome}}" mode="selector" range="{{incomeCategoryNames}}" value="{{parsedCategoryIdx}}" bindchange="onParsedCategoryChange">
+        <view class="picker">{{incomeCategoryNames[parsedCategoryIdx] || '请选择'}}</view>
       </picker>
     </view>
     <view class="form-group">
@@ -45,7 +55,7 @@
       <text class="form-label">备注</text>
       <input class="form-input" value="{{parsedRemark}}" bindinput="onParsedRemarkInput" />
     </view>
-    <view class="consume-type-section">
+    <view class="consume-type-section" wx:if="{{!parsedIsIncome}}">
       <text class="section-label">消费类型</text>
       <view class="consume-type-options">
         <view class="consume-type {{consumeType === 'instant' ? 'selected' : ''}}"
@@ -77,9 +87,19 @@
         bindinput="onAmountInput" type="digit" />
     </view>
     <view class="form-group">
+      <text class="form-label">类型</text>
+      <view class="type-switch">
+        <view class="type-btn {{isExpense ? 'active expense' : ''}}" bindtap="setType" data-type="expense">支出</view>
+        <view class="type-btn {{!isExpense ? 'active income' : ''}}" bindtap="setType" data-type="income">收入</view>
+      </view>
+    </view>
+    <view class="form-group">
       <text class="form-label">分类</text>
-      <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+      <picker wx:if="{{isExpense}}" mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
         <view class="picker">{{categoryNames[categoryIndex] || '请选择'}}</view>
+      </picker>
+      <picker wx:if="{{!isExpense}}" mode="selector" range="{{incomeCategoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker">{{incomeCategoryNames[categoryIndex] || '请选择'}}</view>
       </picker>
     </view>
     <view class="form-group">
@@ -92,17 +112,10 @@
       <text class="form-label">备注</text>
       <input class="form-input" placeholder="可选" value="{{formRemark}}" bindinput="onRemarkInput" />
     </view>
-    <view class="form-group">
-      <text class="form-label">类型</text>
-      <view class="type-switch">
-        <view class="type-btn {{isExpense ? 'active expense' : ''}}" bindtap="setType" data-type="expense">支出</view>
-        <view class="type-btn {{!isExpense ? 'active income' : ''}}" bindtap="setType" data-type="income">收入</view>
-      </view>
-    </view>
   </view>
 
-  <!-- 消费类型（三种模式共用） -->
-  <view class="consume-type-section" wx:if="{{mode === 'manual'}}">
+  <!-- 消费类型（仅手动模式 + 支出时显示） -->
+  <view class="consume-type-section" wx:if="{{mode === 'manual' && isExpense}}">
     <text class="section-label">消费类型</text>
     <view class="consume-type-options">
       <view class="consume-type {{consumeType === 'instant' ? 'selected' : ''}}"

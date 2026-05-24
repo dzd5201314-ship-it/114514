@@ -67,17 +67,18 @@ exports.main = async (event, context) => {
   }
 
   try {
-    // 获取用户分类列表用于匹配
     const cats = await db.collection('categories')
       .where({ user_id: OPENID }).get();
-    const categoryNames = cats.data.map((c) => `${c.name}(${c.type})`).join('、');
+    const expenseNames = cats.data.filter(c => c.type === 'expense').map(c => c.name).join('、');
+    const incomeNames = cats.data.filter(c => c.type === 'income').map(c => c.name).join('、');
 
     const today = new Date();
     const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-    const prompt = `你是一个记账助手。从用户输入中提取金额、分类、日期和备注。
+    const prompt = `你是一个记账助手。从用户输入中提取金额、分类、日期、类型和备注。
 
-用户已有分类：${categoryNames}
+用户已有支出分类：${expenseNames}
+用户已有收入分类：${incomeNames}
 
 当前日期：${todayStr}
 
@@ -85,9 +86,15 @@ exports.main = async (event, context) => {
 {
   "amount": 数字（单位元，如 30.5），
   "category": "匹配的分类名" 或 "其他",
+  "is_income": true表示收入，false表示支出,
   "date": "YYYY-MM-DD 格式，如果用户提到相对日期请推算，未提及默认为今天",
   "remark": "备注" 或 ""
 }
+
+判断收入/支出的规则：
+- 提到"工资"、"收入"、"到账"、"发钱"、"退款"、"兼职"、"赚了"、"奖金"、"红包"等 → is_income 为 true
+- 提到"花了"、"买了"、"消费"、"支出"、"付款"、"缴费"、"还钱"等 → is_income 为 false
+- 如果没有明确提示，默认为 false
 
 如果金额完全无法识别，amount 设为 null。
 
@@ -98,7 +105,6 @@ exports.main = async (event, context) => {
       { role: 'user', content: prompt },
     ]);
 
-    // 清理可能的 markdown 包裹
     const jsonStr = result.replace(/```json\n?/g, '').replace(/```/g, '').trim();
     const parsed = JSON.parse(jsonStr);
 
@@ -106,15 +112,17 @@ exports.main = async (event, context) => {
       return { success: false, error: '未能识别金额，请手动录入' };
     }
 
-    // 金额转为分
     parsed.amount = Math.round(parsed.amount * 100);
 
-    // 匹配分类 ID
+    // 根据 is_income 匹配对应类型的分类
+    const isIncome = parsed.is_income === true;
+    const targetType = isIncome ? 'income' : 'expense';
     const matchedCat = cats.data.find(
-      (c) => c.name === parsed.category && c.type === 'expense'
+      (c) => c.name === parsed.category && c.type === targetType
     );
     parsed.category_id = matchedCat ? matchedCat._id : null;
     parsed.matched_category = parsed.category;
+    parsed.is_income = isIncome;
 
     return { success: true, data: parsed };
   } catch (err) {

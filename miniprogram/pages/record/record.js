@@ -14,6 +14,8 @@ Page({
     isExpense: true,
     categoryNames: [],
     categories: [],
+    incomeCategories: [],
+    incomeCategoryNames: [],
     categoryIndex: 0,
     parsedData: null,
     showConfirmCard: false,
@@ -21,6 +23,7 @@ Page({
     parsedCategoryIdx: 0,
     parsedDate: '',
     parsedRemark: '',
+    parsedIsIncome: false,
     consumeType: 'instant',
     deferredModeNames: [],
     deferredModes: [],
@@ -42,10 +45,14 @@ Page({
       await app.globalData.loginPromise;
     }
     const res = await db.collection('categories')
-      .where({ user_id: app.globalData.openid, type: 'expense' }).get();
+      .where({ user_id: app.globalData.openid }).get();
+    const expense = res.data.filter((c) => c.type === 'expense');
+    const income = res.data.filter((c) => c.type === 'income');
     this.setData({
-      categories: res.data,
-      categoryNames: res.data.map((c) => c.name),
+      categories: expense,
+      categoryNames: expense.map((c) => c.name),
+      incomeCategories: income,
+      incomeCategoryNames: income.map((c) => c.name),
     });
   },
 
@@ -77,19 +84,22 @@ Page({
       });
       if (res.result.success) {
         const d = res.result.data;
-        const amountYuan = (d.amount / 100).toFixed(2);
+        const isIncome = d.is_income === true;
+        const cats = isIncome ? this.data.incomeCategories : this.data.categories;
+        const names = isIncome ? this.data.incomeCategoryNames : this.data.categoryNames;
         let catIdx = 0;
         if (d.category_id) {
-          const found = this.data.categories.findIndex((c) => c._id === d.category_id);
+          const found = cats.findIndex((c) => c._id === d.category_id);
           if (found >= 0) catIdx = found;
         }
         this.setData({
           parsedData: d,
           showConfirmCard: true,
-          parsedAmount: amountYuan,
+          parsedAmount: (d.amount / 100).toFixed(2),
           parsedCategoryIdx: catIdx,
           parsedDate: d.date || this.todayStr(),
           parsedRemark: d.remark || '',
+          parsedIsIncome: isIncome,
         });
       } else {
         wx.showToast({ title: res.result.error, icon: 'none' });
@@ -100,6 +110,12 @@ Page({
       this.setData({ mode: 'manual' });
     }
     this.setData({ parsing: false });
+  },
+
+  // 确认面板内切换类型
+  setParsedType(e) {
+    const isIncome = e.currentTarget.dataset.type === 'income';
+    this.setData({ parsedIsIncome: isIncome, parsedCategoryIdx: 0 });
   },
 
   onParsedAmountInput(e) { this.setData({ parsedAmount: e.detail.value }); },
@@ -117,6 +133,7 @@ Page({
 
   async submitBillFromAiConfirm() {
     const { parsedAmount, parsedCategoryIdx, parsedDate, parsedRemark,
+            parsedIsIncome, categories, incomeCategories,
             consumeType, deferredModes, deferredModeIndex } = this.data;
     if (!parsedAmount || parseFloat(parsedAmount) <= 0) {
       wx.showToast({ title: '请输入有效金额', icon: 'none' });
@@ -130,15 +147,15 @@ Page({
     }
 
     const amount = yuanToCents(parsedAmount);
-    const categoryId = this.data.categories[parsedCategoryIdx]?._id;
-    const dateStr = parsedDate;
-    const deferredId = consumeType === 'deferred' ? deferredModes[deferredModeIndex]?._id || '' : '';
+    const cats = parsedIsIncome ? incomeCategories : categories;
+    const categoryId = cats[parsedCategoryIdx]?._id;
+    const deferredId = (!parsedIsIncome && consumeType === 'deferred') ? deferredModes[deferredModeIndex]?._id || '' : '';
 
-    await this.doSubmitBill(amount, categoryId, dateStr, parsedRemark, true, deferredId);
+    await this.doSubmitBill(amount, categoryId, parsedDate, parsedRemark, !parsedIsIncome, deferredId);
   },
 
   async submitBill() {
-    const { formAmount, formRemark, formDate, categories, categoryIndex, isExpense,
+    const { formAmount, formRemark, formDate, categories, incomeCategories, categoryIndex, isExpense,
             consumeType, deferredModes, deferredModeIndex } = this.data;
     if (!formAmount || parseFloat(formAmount) <= 0) {
       wx.showToast({ title: '请输入有效金额', icon: 'none' });
@@ -152,8 +169,9 @@ Page({
     }
 
     const amount = yuanToCents(formAmount);
-    const categoryId = categories[categoryIndex]?._id;
-    const deferredId = consumeType === 'deferred' ? deferredModes[deferredModeIndex]?._id || '' : '';
+    const cats = isExpense ? categories : incomeCategories;
+    const categoryId = cats[categoryIndex]?._id;
+    const deferredId = (isExpense && consumeType === 'deferred') ? deferredModes[deferredModeIndex]?._id || '' : '';
 
     await this.doSubmitBill(amount, categoryId, formDate, formRemark, isExpense, deferredId);
   },
@@ -206,7 +224,12 @@ Page({
   onRemarkInput(e) { this.setData({ formRemark: e.detail.value }); },
   onDateChange(e) { this.setData({ formDate: e.detail.value }); },
   onCategoryChange(e) { this.setData({ categoryIndex: parseInt(e.detail.value) }); },
-  setType(e) { this.setData({ isExpense: e.currentTarget.dataset.type === 'expense' }); },
+
+  setType(e) {
+    const isExpense = e.currentTarget.dataset.type === 'expense';
+    this.setData({ isExpense, categoryIndex: 0 });
+  },
+
   setConsumeType(e) { this.setData({ consumeType: e.currentTarget.dataset.type }); },
   onDeferredModeChange(e) { this.setData({ deferredModeIndex: parseInt(e.detail.value) }); },
 
