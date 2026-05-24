@@ -42,8 +42,14 @@ Page({
     try {
       const res = await wx.cloud.callFunction({ name: 'generateDiary' });
       if (res.result.success) {
+        const d = res.result.data;
+        const t = new Date();
+        this.setData({
+          diary: d,
+          diaryDate: `${t.getMonth() + 1}月${t.getDate()}日`,
+          diaryExpense: formatMoney(d.total_expense || 0),
+        });
         wx.showToast({ title: '日記ができた！', icon: 'success' });
-        this.loadToday();
         this.loadHistory();
       } else {
         wx.showToast({ title: res.result.error, icon: 'none' });
