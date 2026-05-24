@@ -2,7 +2,7 @@ const db = wx.cloud.database();
 const { formatMoney } = require('../../utils/format');
 
 Page({
-  data: { diary: null, diaryDate: '', diaryExpense: '', history: [], loading: false, viewingHistory: false },
+  data: { diary: null, diaryDate: '', diaryExpense: '', diaryIncome: '', history: [], loading: false, viewingHistory: false },
 
   onShow() { this.loadHistory(); this.loadToday(); },
 
@@ -20,6 +20,7 @@ Page({
         diary: d,
         diaryDate: `${today.getMonth() + 1}月${today.getDate()}日`,
         diaryExpense: formatMoney(d.total_expense || 0),
+        diaryIncome: formatMoney(d.total_income || 0),
         viewingHistory: false,
       });
     }
@@ -48,6 +49,7 @@ Page({
         diary: d,
         diaryDate: `${dt.getMonth() + 1}月${dt.getDate()}日`,
         diaryExpense: formatMoney(d.total_expense || 0),
+        diaryIncome: formatMoney(d.total_income || 0),
         viewingHistory: true,
       });
     }
@@ -68,6 +70,7 @@ Page({
           diary: d,
           diaryDate: `${t.getMonth() + 1}月${t.getDate()}日`,
           diaryExpense: formatMoney(d.total_expense || 0),
+          diaryIncome: formatMoney(d.total_income || 0),
           viewingHistory: false,
         });
         wx.showToast({ title: '日記ができた！', icon: 'success' });

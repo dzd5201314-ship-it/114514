@@ -113,15 +113,15 @@ exports.main = async (event, context) => {
       .where({ user_id: OPENID, date: _.gte(start).and(_.lte(end)) }).get();
     if (existing.data.length > 0) {
       await db.collection('ai_diaries').doc(existing.data[0]._id).update({
-        data: { content, total_expense: totalExpense, created_at: new Date() },
+        data: { content, total_expense: totalExpense, total_income: totalIncome, created_at: new Date() },
       });
     } else {
       await db.collection('ai_diaries').add({
-        data: { user_id: OPENID, date: start, content, total_expense: totalExpense, created_at: new Date() },
+        data: { user_id: OPENID, date: start, content, total_expense: totalExpense, total_income: totalIncome, created_at: new Date() },
       });
     }
 
-    return { success: true, data: { content, totalExpense, date: start } };
+    return { success: true, data: { content, total_expense: totalExpense, total_income: totalIncome, date: start } };
   } catch (err) {
     console.error('[generateDiary]', err.message);
     return { success: false, error: '日记生成失败，请稍后再试' };

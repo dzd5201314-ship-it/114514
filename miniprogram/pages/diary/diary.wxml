@@ -18,7 +18,8 @@
     </text>
     <text class="diary-content">{{diary.content}}</text>
     <view class="diary-meta">
-      <text class="diary-expense">今日支出 {{diaryExpense}}</text>
+      <text class="diary-expense">支出 {{diaryExpense}}</text>
+      <text class="diary-income">收入 {{diaryIncome}}</text>
     </view>
   </view>
 
