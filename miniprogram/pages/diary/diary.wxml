@@ -2,34 +2,22 @@
   <image class="page-bg" src="/images/bg-kita.png" mode="aspectFill" />
   <view class="page-content">
 
-  <view class="card" wx:if="{{!diary}}">
-    <text class="section-title">今日の日記を書く</text>
-    <text class="diary-hint">根据今天的记账数据，喜多帮你写一段日记〜♪</text>
-    <button class="save-btn" bindtap="generateDiary" loading="{{loading}}">
-      {{loading ? '生成中...' : '日記を生成'}}
-    </button>
-  </view>
-
-  <view class="card" wx:if="{{diary}}">
+  <view class="card" bindtap="goWrite">
     <text class="section-title">
       <view class="avatar-dot kita"></view>
-      {{diaryDate}}
-      <text class="back-today" wx:if="{{viewingHistory}}" bindtap="showToday">← 戻る</text>
+      喜多の日記を書く
     </text>
-    <text class="diary-content">{{diary.content}}</text>
-    <view class="diary-meta">
-      <text class="diary-expense">支出 {{diaryExpense}}</text>
-      <text class="diary-income">收入 {{diaryIncome}}</text>
-    </view>
+    <text class="diary-hint">根据今天的记账数据，喜多帮你写一段日记〜♪</text>
+    <view class="entry-btn">日記を生成</view>
   </view>
 
-  <text class="section-title" style="margin-top:24rpx">過去の日記</text>
-  <view class="card" wx:for="{{history}}" wx:key="_id" bindtap="viewDiary" data-id="{{item._id}}">
-    <text class="diary-date">{{item.dateStr}}</text>
-    <text class="diary-preview">{{item.preview}}</text>
-  </view>
-  <view class="card" wx:if="{{history.length === 0}}">
-    <text class="diary-hint">まだありません。改天记账后再来生成日记吧〜</text>
+  <view class="card" bindtap="goHistory">
+    <text class="section-title">
+      <view class="avatar-dot kita"></view>
+      過去の日記
+    </text>
+    <text class="diary-hint">翻阅之前每一天的消费日记</text>
+    <view class="entry-btn outline">日記を見る</view>
   </view>
 
   </view>

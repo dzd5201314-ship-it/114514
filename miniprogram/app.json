@@ -12,7 +12,9 @@
     "pages/budget/budget",
     "pages/savings-goal/savings-goal",
     "pages/bill-edit/bill-edit",
-    "pages/diary/diary"
+    "pages/diary/diary",
+    "pages/diary-write/diary-write",
+    "pages/diary-history/diary-history"
   ],
   "window": {
     "navigationBarBackgroundColor": "#C73E7A",

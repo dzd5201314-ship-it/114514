@@ -121,6 +121,13 @@ exports.main = async (event, context) => {
       });
     }
 
+    // 清理 15 天前的旧日记
+    const fifteenDaysAgo = new Date();
+    fifteenDaysAgo.setDate(fifteenDaysAgo.getDate() - 15);
+    fifteenDaysAgo.setHours(0, 0, 0, 0);
+    await db.collection('ai_diaries')
+      .where({ user_id: OPENID, date: _.lt(fifteenDaysAgo) }).remove();
+
     return { success: true, data: { content, total_expense: totalExpense, total_income: totalIncome, date: start } };
   } catch (err) {
     console.error('[generateDiary]', err.message);

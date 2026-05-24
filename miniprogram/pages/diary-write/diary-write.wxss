@@ -1,0 +1,16 @@
+@import "../../app.wxss";
+
+page { --border: rgba(232, 93, 117, 0.35); }
+
+.page-bg { position: fixed; bottom: 0; right: 0; width: 100%; height: 100%; opacity: 0.22; z-index: 0; pointer-events: none; }
+.page-content { position: relative; z-index: 1; }
+
+.avatar-dot { display: inline-block; width: 32rpx; height: 32rpx; border-radius: 50%; margin-right: 8rpx; vertical-align: middle; }
+.avatar-dot.kita { background: var(--kita-red); }
+
+.diary-hint { font-size: 26rpx; color: var(--text-hint); display: block; margin-bottom: 24rpx; }
+.save-btn { background: var(--kita-red); color: #fff; border-radius: 8rpx; margin-top: 16rpx; }
+
+.diary-content { font-size: 30rpx; line-height: 2; color: var(--text-primary); display: block; }
+.diary-meta { margin-top: 16rpx; display: flex; gap: 20rpx; }
+.diary-expense, .diary-income { font-size: 24rpx; color: var(--text-hint); }

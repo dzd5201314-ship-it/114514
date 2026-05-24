@@ -1,0 +1,30 @@
+<view class="container">
+  <image class="page-bg" src="/images/bg-kita.png" mode="aspectFill" />
+  <view class="page-content">
+
+  <view class="card" wx:if="{{selected}}">
+    <text class="section-title">
+      <view class="avatar-dot kita"></view>
+      {{selectedDate}}
+      <text class="back-btn" bindtap="closeDetail">← 戻る</text>
+    </text>
+    <text class="diary-content">{{selected.content}}</text>
+    <view class="diary-meta">
+      <text class="meta-text">支出 {{selectedExpense}}</text>
+      <text class="meta-text">收入 {{selectedIncome}}</text>
+    </view>
+  </view>
+
+  <text class="section-title" wx:if="{{!selected}}">過去の日記</text>
+  <text class="section-title" wx:if="{{selected}}" style="margin-top:24rpx">他の日記</text>
+
+  <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="viewDetail" data-id="{{item._id}}">
+    <text class="diary-date">{{item.dateStr}}</text>
+    <text class="diary-preview">{{item.preview}}</text>
+  </view>
+  <view class="card" wx:if="{{list.length === 0}}">
+    <text class="diary-preview">まだありません。改天记账后再来生成日记吧〜</text>
+  </view>
+
+  </view>
+</view>
