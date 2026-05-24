@@ -59,25 +59,45 @@ exports.main = async (event, context) => {
   }
 
   try {
-    // OCR：优先用腾讯云 OCR，失败降级提示
+    // OCR：使用 OCR.space 免费 API
     let ocrText = '';
+    const OCR_SPACE_KEY = process.env.OCR_SPACE_KEY || 'helloworld'; // 'helloworld' is free tier
 
-    try {
-      // 尝试 cloud.openapi.ocr
-      const ocrResult = await cloud.openapi.ocr.printedText({
-        type: 'photo',
-        imgBase64: imgBase64 || undefined,
+    const ocrResult = await new Promise((resolve, reject) => {
+      const postData = JSON.stringify({
+        base64Image: `data:image/png;base64,${imgBase64}`,
+        language: 'chs',
+        isOverlayRequired: false,
+        apikey: OCR_SPACE_KEY,
       });
-      if (ocrResult && ocrResult.printedText) {
-        ocrText = ocrResult.printedText.map((item) => item.text).join(' ');
-      }
-    } catch (ocrErr) {
-      console.error('OCR failed:', ocrErr.message);
-      return {
-        success: false,
-        error: 'OCR 未开通。请在云开发控制台 → 扩展能力 中开通「图像处理-OCR」',
-      };
+      const req = https.request({
+        hostname: 'api.ocr.space',
+        path: '/parse/image',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(postData),
+          'apikey': OCR_SPACE_KEY,
+        },
+        timeout: 15000,
+      }, (res) => {
+        let data = '';
+        res.on('data', chunk => { data += chunk; });
+        res.on('end', () => resolve(JSON.parse(data)));
+      });
+      req.on('error', reject);
+      req.on('timeout', () => { req.destroy(); reject(new Error('OCR timeout')); });
+      req.write(postData);
+      req.end();
+    });
+
+    if (ocrResult.IsErroredOnProcessing) {
+      console.error('OCR error:', ocrResult.ErrorMessage);
+      return { success: false, error: 'OCR 识别失败：' + (ocrResult.ErrorMessage || '未知错误') };
     }
+
+    ocrText = (ocrResult.ParsedResults || [])
+      .map(r => r.ParsedText).join(' ');
 
     if (!ocrText.trim()) {
       return { success: false, error: '未能识别图片中的文字，请确认图片清晰' };
