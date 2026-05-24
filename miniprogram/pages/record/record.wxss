@@ -65,6 +65,16 @@
 }
 .consume-type.selected { border-color: var(--primary); color: var(--primary); }
 
+.confirm-card {
+  border: 2rpx solid var(--primary);
+}
+.confirm-btns { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.btn-confirm-cancel, .btn-confirm-ok {
+  flex: 1; border-radius: 8rpx; padding: 12rpx 0; text-align: center; font-size: 28rpx;
+}
+.btn-confirm-cancel { background: var(--bg); color: var(--text-secondary); }
+.btn-confirm-ok { background: var(--primary); color: #fff; }
+
 .submit-btn, .main-submit-btn {
   background: var(--primary); color: #fff; border-radius: 48rpx;
   padding: 16rpx 0; text-align: center;

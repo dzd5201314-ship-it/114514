@@ -7,31 +7,29 @@
     <view class="overview-row">
       <view class="overview-item">
         <text class="ov-label">本月支出</text>
-        <text class="ov-value expense">{{formatMoney(monthExpense)}}</text>
+        <text class="ov-value expense">{{monthExpenseStr}}</text>
       </view>
       <view class="overview-item">
         <text class="ov-label">本月收入</text>
-        <text class="ov-value income">{{formatMoney(monthIncome)}}</text>
+        <text class="ov-value income">{{monthIncomeStr}}</text>
       </view>
       <view class="overview-item">
         <text class="ov-label">结余</text>
-        <text class="ov-value">{{formatMoney(monthIncome - monthExpense)}}</text>
+        <text class="ov-value">{{balanceStr}}</text>
       </view>
     </view>
   </view>
 
-  <view class="budget-card card" wx:if="{{totalBudget > 0}}">
+  <view class="budget-card card" wx:if="{{budgetPercent > 0}}">
     <view class="budget-header">
       <text class="budget-title">月度预算</text>
-      <text class="budget-amount">{{formatMoney(monthExpense)}} / {{formatMoney(totalBudget)}}</text>
+      <text class="budget-amount">{{budgetSpentStr}} / {{budgetTotalStr}}</text>
     </view>
     <view class="progress-bar">
       <view class="progress-fill {{budgetPercent >= 80 ? (budgetPercent >= 100 ? 'over' : 'warn') : ''}}"
         style="width:{{budgetPercent > 100 ? 100 : budgetPercent}}%"></view>
     </view>
-    <text class="budget-remain">
-      {{budgetPercent >= 100 ? '已超支' : '剩余 ' + formatMoney(totalBudget - monthExpense)}}
-    </text>
+    <text class="budget-remain">{{budgetRemainStr}}</text>
   </view>
 
   <view class="category-budgets card" wx:if="{{categoryBudgets.length > 0}}">
@@ -39,7 +37,7 @@
     <view class="cat-budget-item" wx:for="{{categoryBudgets}}" wx:key="_id">
       <view class="cat-budget-header">
         <text class="cat-budget-name">{{item.name}}</text>
-        <text class="cat-budget-amount">{{formatMoney(item.spent)}} / {{formatMoney(item.limit)}}</text>
+        <text class="cat-budget-amount">{{item.spentStr}} / {{item.limitStr}}</text>
       </view>
       <view class="progress-bar small">
         <view class="progress-fill {{item.percent >= 80 ? (item.percent >= 100 ? 'over' : 'warn') : ''}}"
@@ -58,9 +56,7 @@
         <text class="bill-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
       </view>
       <view class="bill-right">
-        <text class="bill-amount {{item.is_expense ? 'expense' : 'income'}}">
-          {{item.is_expense ? '-' : '+'}}{{formatMoney(item.amount)}}
-        </text>
+        <text class="bill-amount {{item.is_expense ? 'expense' : 'income'}}">{{item.amountStr}}</text>
         <text class="bill-date">{{item.dateStr}}</text>
       </view>
     </view>

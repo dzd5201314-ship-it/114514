@@ -5,6 +5,7 @@
     <view class="tab {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">手动</view>
   </view>
 
+  <!-- AI 文本模式 -->
   <view class="mode-panel" wx:if="{{mode === 'ai'}}">
     <textarea class="ai-input" placeholder="说说你的消费，如：今天打车花了30元"
       value="{{aiText}}" bindinput="onAiTextInput" auto-height />
@@ -20,6 +21,36 @@
     </view>
   </view>
 
+  <!-- AI 识别结果确认面板 -->
+  <view class="confirm-card card" wx:if="{{showConfirmCard}}">
+    <text class="section-title">AI 识别结果，请确认</text>
+    <view class="form-group">
+      <text class="form-label">金额（元）</text>
+      <input class="form-input" value="{{parsedAmount}}" bindinput="onParsedAmountInput" type="digit" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <picker mode="selector" range="{{categoryNames}}" value="{{parsedCategoryIdx}}" bindchange="onParsedCategoryChange">
+        <view class="picker">{{categoryNames[parsedCategoryIdx] || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{parsedDate}}" bindchange="onParsedDateChange">
+        <view class="picker">{{parsedDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <input class="form-input" value="{{parsedRemark}}" bindinput="onParsedRemarkInput" />
+    </view>
+    <view class="confirm-btns">
+      <button class="btn-confirm-cancel" bindtap="cancelConfirm">取消</button>
+      <button class="btn-confirm-ok" bindtap="confirmAndSubmit">确认无误，提交记账</button>
+    </view>
+  </view>
+
+  <!-- 语音模式 -->
   <view class="mode-panel" wx:if="{{mode === 'voice'}}">
     <view class="voice-area">
       <view class="voice-btn {{recording ? 'recording' : ''}}"
@@ -34,6 +65,7 @@
     </button>
   </view>
 
+  <!-- 手动模式 -->
   <view class="mode-panel" wx:if="{{mode === 'manual'}}">
     <view class="form-group">
       <text class="form-label">金额</text>
@@ -42,8 +74,7 @@
     </view>
     <view class="form-group">
       <text class="form-label">分类</text>
-      <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}"
-        bindchange="onCategoryChange">
+      <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
         <view class="picker">{{categoryNames[categoryIndex] || '请选择'}}</view>
       </picker>
     </view>
@@ -55,21 +86,19 @@
     </view>
     <view class="form-group">
       <text class="form-label">备注</text>
-      <input class="form-input" placeholder="可选" value="{{formRemark}}"
-        bindinput="onRemarkInput" />
+      <input class="form-input" placeholder="可选" value="{{formRemark}}" bindinput="onRemarkInput" />
     </view>
     <view class="form-group">
       <text class="form-label">类型</text>
       <view class="type-switch">
-        <view class="type-btn {{isExpense ? 'active expense' : ''}}"
-          bindtap="setType" data-type="expense">支出</view>
-        <view class="type-btn {{!isExpense ? 'active income' : ''}}"
-          bindtap="setType" data-type="income">收入</view>
+        <view class="type-btn {{isExpense ? 'active expense' : ''}}" bindtap="setType" data-type="expense">支出</view>
+        <view class="type-btn {{!isExpense ? 'active income' : ''}}" bindtap="setType" data-type="income">收入</view>
       </view>
     </view>
   </view>
 
-  <view class="consume-type-section">
+  <!-- 消费类型（三种模式共用） -->
+  <view class="consume-type-section" wx:if="{{mode === 'manual'}}">
     <text class="section-label">消费类型</text>
     <view class="consume-type-options">
       <view class="consume-type {{consumeType === 'instant' ? 'selected' : ''}}"
@@ -89,5 +118,6 @@
   </view>
 
   <button class="main-submit-btn" bindtap="submitBill"
+    wx:if="{{mode === 'manual'}}"
     disabled="{{submitting}}" loading="{{submitting}}">确认记账</button>
 </view>
