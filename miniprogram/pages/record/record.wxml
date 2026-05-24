@@ -17,7 +17,7 @@
     <view class="ocr-divider"><text class="ocr-divider-text">或者</text></view>
     <button class="submit-btn ocr-btn" bindtap="pickImage"
       loading="{{parsing}}">
-      {{parsing ? '识别中...' : '📷 截图识别账单'}}
+      {{parsing ? '识别中...' : '截图识别账单'}}
     </button>
     <view class="ai-examples">
       <text class="example-hint">试试这些：</text>
