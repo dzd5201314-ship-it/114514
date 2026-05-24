@@ -38,13 +38,15 @@ page {
 
 .container { padding: 24rpx; }
 .card {
-  background: var(--card-bg);
+  background: rgba(255, 255, 255, 0.82);
   border-radius: 12rpx;
   padding: 24rpx;
   margin-bottom: 24rpx;
   box-shadow: 0 2rpx 12rpx rgba(233, 82, 149, 0.06);
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* 右上角切角 */
