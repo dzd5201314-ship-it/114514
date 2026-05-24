@@ -85,7 +85,8 @@ exports.main = async (event, context) => {
 请从以下输入中提取信息，返回严格 JSON 格式（不要包含 markdown 标记）：
 {
   "amount": 数字（单位元，如 30.5），
-  "category": "匹配的分类名" 或 "其他",
+  "primary_category": "最匹配的分类名",
+  "secondary_category": "次匹配的分类名或空字符串",
   "is_income": true表示收入，false表示支出,
   "date": "YYYY-MM-DD 格式，如果用户提到相对日期请推算，未提及默认为今天",
   "remark": "备注" 或 ""
@@ -117,11 +118,18 @@ exports.main = async (event, context) => {
     // 根据 is_income 匹配对应类型的分类
     const isIncome = parsed.is_income === true;
     const targetType = isIncome ? 'income' : 'expense';
-    const matchedCat = cats.data.find(
-      (c) => c.name === parsed.category && c.type === targetType
+
+    const matchedPrimary = cats.data.find(
+      (c) => c.name === parsed.primary_category && c.type === targetType
     );
-    parsed.category_id = matchedCat ? matchedCat._id : null;
-    parsed.matched_category = parsed.category;
+    parsed.category_id = matchedPrimary ? matchedPrimary._id : null;
+    parsed.matched_category = parsed.primary_category;
+
+    const matchedSecondary = cats.data.find(
+      (c) => c.name === parsed.secondary_category && c.type === targetType
+    );
+    parsed.secondary_category_id = matchedSecondary ? matchedSecondary._id : null;
+    parsed.secondary_category_name = parsed.secondary_category || '';
     parsed.is_income = isIncome;
 
     return { success: true, data: parsed };
