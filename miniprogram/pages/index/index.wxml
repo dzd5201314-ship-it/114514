@@ -3,6 +3,7 @@
   <view class="page-content">
   <view class="streak-card card" wx:if="{{streakDays > 0}}">
     <text class="streak-text">已连续记账 <text class="streak-num">{{streakDays}}</text> 天</text>
+    <view class="diary-entry" bindtap="goDiary">今日の日記 →</view>
   </view>
 
   <view class="overview card">

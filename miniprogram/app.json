@@ -10,7 +10,8 @@
     "pages/categories/categories",
     "pages/deferred-modes/deferred-modes",
     "pages/budget/budget",
-    "pages/bill-edit/bill-edit"
+    "pages/bill-edit/bill-edit",
+    "pages/diary/diary"
   ],
   "window": {
     "navigationBarBackgroundColor": "#C73E7A",

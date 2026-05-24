@@ -1,0 +1,31 @@
+<view class="container">
+  <image class="page-bg" src="/images/bg-kita.png" mode="aspectFill" />
+  <view class="page-content">
+
+  <view class="card" wx:if="{{!diary}}">
+    <text class="section-title">今日の日記を書く</text>
+    <text class="diary-hint">根据今天的记账数据，喜多帮你写一段日记〜♪</text>
+    <button class="save-btn" bindtap="generateDiary" loading="{{loading}}">
+      {{loading ? '生成中...' : '日記を生成'}}
+    </button>
+  </view>
+
+  <view class="card" wx:if="{{diary}}">
+    <text class="section-title">
+      <view class="avatar-dot kita"></view>
+      {{diaryDate}}
+    </text>
+    <text class="diary-content">{{diary.content}}</text>
+    <view class="diary-meta">
+      <text class="diary-expense">今日支出 ¥{{diaryExpense}}</text>
+    </view>
+  </view>
+
+  <text class="section-title" wx:if="{{history.length > 0}}" style="margin-top:24rpx">過去の日記</text>
+  <view class="card" wx:for="{{history}}" wx:key="_id">
+    <text class="diary-date">{{item.dateStr}}</text>
+    <text class="diary-preview">{{item.preview}}</text>
+  </view>
+
+  </view>
+</view>

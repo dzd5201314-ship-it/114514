@@ -186,6 +186,10 @@ Page({
     wx.navigateTo({ url: '/pages/notifications/notifications' });
   },
 
+  goDiary() {
+    wx.navigateTo({ url: '/pages/diary/diary' });
+  },
+
   editBill(e) {
     const id = e.currentTarget.dataset.id;
     wx.navigateTo({ url: '/pages/bill-edit/bill-edit?id=' + id });
