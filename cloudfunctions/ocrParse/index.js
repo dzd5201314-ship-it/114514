@@ -59,27 +59,37 @@ exports.main = async (event, context) => {
   }
 
   try {
+    // 如果有 cloudFileID，先下载获取临时 URL
+    let imageUrl = '';
+    if (cloudFileID) {
+      const downloadRes = await cloud.getTempFileURL({ fileList: [cloudFileID] });
+      if (downloadRes.fileList[0].status === 0) {
+        imageUrl = downloadRes.fileList[0].tempFileURL;
+      }
+    }
+
+    if (!imageUrl && !imgBase64) {
+      return { success: false, error: '无法获取图片' };
+    }
+
     // OCR：使用 OCR.space 免费 API
     let ocrText = '';
-    const OCR_SPACE_KEY = process.env.OCR_SPACE_KEY || 'helloworld'; // 'helloworld' is free tier
+    const OCR_SPACE_KEY = process.env.OCR_SPACE_KEY || 'helloworld';
+
+    const postData = imageUrl
+      ? `url=${encodeURIComponent(imageUrl)}&language=chs&isOverlayRequired=false&apikey=${OCR_SPACE_KEY}`
+      : `base64Image=${encodeURIComponent('data:image/png;base64,' + imgBase64)}&language=chs&isOverlayRequired=false&apikey=${OCR_SPACE_KEY}`;
 
     const ocrResult = await new Promise((resolve, reject) => {
-      const postData = JSON.stringify({
-        base64Image: `data:image/png;base64,${imgBase64}`,
-        language: 'chs',
-        isOverlayRequired: false,
-        apikey: OCR_SPACE_KEY,
-      });
       const req = https.request({
         hostname: 'api.ocr.space',
         path: '/parse/image',
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Content-Length': Buffer.byteLength(postData),
-          'apikey': OCR_SPACE_KEY,
         },
-        timeout: 15000,
+        timeout: 20000,
       }, (res) => {
         let data = '';
         res.on('data', chunk => { data += chunk; });
