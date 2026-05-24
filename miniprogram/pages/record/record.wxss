@@ -18,7 +18,8 @@ page { --border: rgba(245, 166, 35, 0.35); }
 }
 
 .mode-tabs {
-  display: flex; background: var(--card-bg); border-radius: 48rpx;
+  display: flex; background: rgba(255,255,255,0.06);
+  border: 3rpx solid var(--border); border-radius: 48rpx;
   padding: 4rpx; margin-bottom: 24rpx;
 }
 .tab {
@@ -30,7 +31,8 @@ page { --border: rgba(245, 166, 35, 0.35); }
 .mode-panel { margin-bottom: 24rpx; }
 
 .ai-input {
-  background: var(--card-bg); border-radius: 16rpx;
+  background: rgba(255,255,255,0.06);
+  border: 3rpx solid var(--border); border-radius: 16rpx;
   padding: 24rpx; min-height: 160rpx; width: 100%; box-sizing: border-box;
 }
 
@@ -45,24 +47,27 @@ page { --border: rgba(245, 166, 35, 0.35); }
 .form-group { margin-bottom: 24rpx; }
 .form-label { display: block; margin-bottom: 8rpx; font-size: 28rpx; color: var(--text-secondary); }
 .form-input {
-  border: 1rpx solid var(--border); border-radius: 8rpx; padding: 16rpx;
-  background: var(--card-bg);
+  border: 3rpx solid var(--border); border-radius: 8rpx; padding: 16rpx;
+  background: rgba(255,255,255,0.06);
 }
 .picker {
-  border: 1rpx solid var(--border); border-radius: 8rpx;
-  padding: 16rpx; background: var(--card-bg);
+  border: 3rpx solid var(--border); border-radius: 8rpx;
+  padding: 16rpx; background: rgba(255,255,255,0.06);
 }
 
 .type-switch { display: flex; gap: 16rpx; }
 .type-btn {
   flex: 1; text-align: center; padding: 16rpx 0; border-radius: 8rpx;
-  background: var(--bg);
+  background: rgba(255,255,255,0.06);
+  border: 2rpx solid var(--border);
 }
 .type-btn.active.expense { background: #FFEBEE; color: var(--danger); }
 .type-btn.active.income { background: #E8F5E9; color: var(--primary); }
 
 .consume-type-section {
-  background: var(--card-bg); border-radius: 16rpx; padding: 24rpx; margin-bottom: 24rpx;
+  background: rgba(255,255,255,0.06);
+  border: 3rpx solid var(--border); border-radius: 16rpx;
+  padding: 24rpx; margin-bottom: 24rpx;
 }
 .section-label { font-size: 28rpx; font-weight: 500; display: block; margin-bottom: 16rpx; }
 .consume-type-options { display: flex; gap: 16rpx; margin-bottom: 16rpx; }
@@ -79,7 +84,7 @@ page { --border: rgba(245, 166, 35, 0.35); }
 .btn-confirm-cancel, .btn-confirm-ok {
   flex: 1; border-radius: 8rpx; padding: 12rpx 0; text-align: center; font-size: 28rpx;
 }
-.btn-confirm-cancel { background: var(--bg); color: var(--text-secondary); }
+.btn-confirm-cancel { background: rgba(255,255,255,0.06); border: 2rpx solid var(--border); color: var(--text-secondary); }
 .btn-confirm-ok { background: var(--nijika-yellow); color: #fff; }
 
 .submit-btn, .main-submit-btn {

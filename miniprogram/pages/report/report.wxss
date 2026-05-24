@@ -19,7 +19,8 @@ page { --border: rgba(91, 141, 239, 0.35); }
 
 .action-cards { display: flex; gap: 16rpx; margin-bottom: 24rpx; }
 .action-card {
-  flex: 1; background: var(--card-bg); border-radius: 16rpx;
+  flex: 1; background: rgba(255,255,255,0.06);
+  border: 3rpx solid var(--border); border-radius: 16rpx;
   padding: 24rpx; text-align: center;
 }
 .action-title { font-size: 28rpx; font-weight: 500; display: block; }
