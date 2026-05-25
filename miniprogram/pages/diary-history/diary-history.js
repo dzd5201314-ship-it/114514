@@ -39,5 +39,20 @@ Page({
     }
   },
 
+  async deleteSelected() {
+    const id = this.data.selected?._id;
+    if (!id) return;
+    const res = await wx.showModal({ title: '削除確認', content: '删除这篇日记？不可恢复。' });
+    if (!res.confirm) return;
+    try {
+      await db.collection('ai_diaries').doc(id).remove();
+      this.setData({ selected: null });
+      wx.showToast({ title: '已删除', icon: 'success' });
+      this.loadList();
+    } catch {
+      wx.showToast({ title: '删除失败', icon: 'none' });
+    }
+  },
+
   closeDetail() { this.setData({ selected: null }); },
 });

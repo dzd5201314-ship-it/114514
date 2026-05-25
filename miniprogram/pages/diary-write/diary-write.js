@@ -52,6 +52,20 @@ Page({
     this.setData({ loading: false });
   },
 
+  async deleteDiary() {
+    const diaryId = this.data.diary?._id;
+    if (!diaryId) return;
+    const res = await wx.showModal({ title: '削除確認', content: '删除这篇日记？不可恢复。' });
+    if (!res.confirm) return;
+    try {
+      await db.collection('ai_diaries').doc(diaryId).remove();
+      this.setData({ diary: null, isSaved: false });
+      wx.showToast({ title: '已删除', icon: 'success' });
+    } catch {
+      wx.showToast({ title: '删除失败', icon: 'none' });
+    }
+  },
+
   async saveDiary() {
     const diaryId = this.data.diary?._id;
     if (!diaryId) {

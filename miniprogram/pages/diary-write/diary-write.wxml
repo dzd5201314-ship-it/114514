@@ -23,6 +23,7 @@
     <button class="save-btn" bindtap="saveDiary" disabled="{{isSaved}}">
       {{isSaved ? '已保存到历史' : '保存到历史'}}
     </button>
+    <button class="delete-diary-btn" bindtap="deleteDiary">この日記を削除</button>
   </view>
 
   </view>
