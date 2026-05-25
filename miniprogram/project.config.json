@@ -26,7 +26,7 @@
       "outputPath": ""
     }
   },
-  "appid": "wxcf5e43cd9fab8a31",
+  "appid": "YOUR_APPID",
   "projectname": "finance-tracker",
   "libVersion": "3.3.4",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
