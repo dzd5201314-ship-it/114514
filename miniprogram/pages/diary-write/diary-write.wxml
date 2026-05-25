@@ -20,6 +20,9 @@
       <text class="diary-expense">支出 {{diaryExpense}}</text>
       <text class="diary-income">收入 {{diaryIncome}}</text>
     </view>
+    <button class="save-btn" bindtap="saveDiary" disabled="{{isSaved}}">
+      {{isSaved ? '已保存到历史' : '保存到历史'}}
+    </button>
   </view>
 
   </view>

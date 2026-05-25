@@ -113,15 +113,15 @@ exports.main = async (event, context) => {
       .where({ user_id: OPENID, date: _.gte(start).and(_.lte(end)) }).get();
     if (existing.data.length > 0) {
       await db.collection('ai_diaries').doc(existing.data[0]._id).update({
-        data: { content, total_expense: totalExpense, total_income: totalIncome, created_at: new Date() },
+        data: { content, total_expense: totalExpense, total_income: totalIncome, created_at: new Date(), is_saved: existing.data[0].is_saved || false },
       });
     } else {
       await db.collection('ai_diaries').add({
-        data: { user_id: OPENID, date: start, content, total_expense: totalExpense, total_income: totalIncome, created_at: new Date() },
+        data: { user_id: OPENID, date: start, content, total_expense: totalExpense, total_income: totalIncome, is_saved: false, created_at: new Date() },
       });
     }
 
-    // 清理 15 天前的旧日记
+    // 清理 15 天前的旧日记（包括已保存的）
     const fifteenDaysAgo = new Date();
     fifteenDaysAgo.setDate(fifteenDaysAgo.getDate() - 15);
     fifteenDaysAgo.setHours(0, 0, 0, 0);
