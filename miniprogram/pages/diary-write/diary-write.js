@@ -60,6 +60,7 @@ Page({
 
     try {
       const app = getApp();
+      if (app.globalData.loginPromise) await app.globalData.loginPromise;
       const today = new Date();
       const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
       const end = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59, 59, 999);
@@ -73,9 +74,12 @@ Page({
         });
         this.setData({ isSaved: true });
         wx.showToast({ title: '保存成功！', icon: 'success' });
+      } else {
+        wx.showToast({ title: '日记记录未找到，请先生成', icon: 'none' });
       }
     } catch (err) {
-      wx.showToast({ title: '保存失败', icon: 'none' });
+      console.error('saveDiary error:', err);
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' });
     }
   },
 });
