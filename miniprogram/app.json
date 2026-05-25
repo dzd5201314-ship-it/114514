@@ -14,7 +14,8 @@
     "pages/bill-edit/bill-edit",
     "pages/diary/diary",
     "pages/diary-write/diary-write",
-    "pages/diary-history/diary-history"
+    "pages/diary-history/diary-history",
+    "pages/deferred-stats/deferred-stats"
   ],
   "window": {
     "navigationBarBackgroundColor": "#C73E7A",

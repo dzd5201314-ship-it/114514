@@ -10,6 +10,10 @@
       <text class="menu-text">延迟消费管理</text>
       <text class="menu-arrow">></text>
     </view>
+    <view class="menu-item" bindtap="goDeferredStats" hover-class="menu-hover">
+      <text class="menu-text">あと払い統計</text>
+      <text class="menu-arrow">></text>
+    </view>
     <view class="menu-item" bindtap="goBudget" hover-class="menu-hover">
       <text class="menu-text">预算设置</text>
       <text class="menu-arrow">></text>

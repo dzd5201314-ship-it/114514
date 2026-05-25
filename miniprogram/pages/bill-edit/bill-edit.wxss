@@ -19,6 +19,13 @@
 .type-btn.active.expense { background: #FFEBEE; color: var(--danger); }
 .type-btn.active.income { background: #E8F5E9; color: var(--primary); }
 
+.consume-type-options { display: flex; gap: 16rpx; margin-bottom: 16rpx; }
+.consume-type {
+  flex: 1; text-align: center; padding: 16rpx 0; border-radius: 8rpx;
+  border: 2rpx solid var(--border);
+}
+.consume-type.selected { border-color: var(--primary); color: var(--primary); }
+
 .save-btn {
   background: var(--primary); color: #fff; border-radius: 48rpx;
   margin-top: 24rpx;

@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="card">
+    <view class="month-picker">
+      <text class="month-arrow" bindtap="prevMonth">◀</text>
+      <text>{{monthLabel}}</text>
+      <text class="month-arrow" bindtap="nextMonth">▶</text>
+    </view>
+
+    <view class="total-row">
+      <text class="total-label">今月のあと払い</text>
+      <text class="total-amount">{{totalStr}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{modes.length > 0}}">
+    <text class="section-title">方式別</text>
+    <view class="mode-item" wx:for="{{modes}}" wx:key="name">
+      <view class="mode-header">
+        <text class="mode-name">{{item.name}}</text>
+        <text class="mode-amount">{{item.amountStr}}</text>
+      </view>
+      <view class="mode-bar-bg">
+        <view class="mode-bar {{item.barClass}}" style="width:{{item.percent}}%"></view>
+      </view>
+      <text class="threshold-warn" wx:if="{{item.isOver}}">⚠ 已超过警告阈值 {{item.thresholdStr}}</text>
+      <text class="threshold-warn" wx:if="{{item.isNear}}">接近警告阈值 {{item.thresholdStr}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{modes.length === 0}}">
+    <text class="empty">本月没有あと払い记录</text>
+  </view>
+</view>

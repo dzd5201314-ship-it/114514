@@ -13,12 +13,17 @@ Page({
     incomeCategories: [],
     incomeCategoryNames: [],
     categoryIndex: 0,
+    consumeType: 'instant',
+    deferredModes: [],
+    deferredModeNames: [],
+    deferredModeIndex: 0,
     saving: false,
   },
 
   onLoad(options) {
     this.setData({ billId: options.id });
     this.loadCategories();
+    this.loadDeferredModes();
     this.loadBill(options.id);
   },
 
@@ -37,6 +42,17 @@ Page({
     });
   },
 
+  async loadDeferredModes() {
+    const app = getApp();
+    if (app.globalData.loginPromise) await app.globalData.loginPromise;
+    const res = await db.collection('deferred_modes')
+      .where({ user_id: app.globalData.openid }).get();
+    this.setData({
+      deferredModes: res.data,
+      deferredModeNames: res.data.map((m) => m.name),
+    });
+  },
+
   async loadBill(id) {
     const res = await db.collection('bills').doc(id).get();
     const b = res.data;
@@ -45,6 +61,11 @@ Page({
       ? this.data.expenseCategories
       : this.data.incomeCategories;
     const catIdx = cats.findIndex((c) => c._id === b.category_id);
+    let dmIdx = 0;
+    if (b.deferred_mode_id) {
+      const found = this.data.deferredModes.findIndex((m) => m._id === b.deferred_mode_id);
+      if (found >= 0) dmIdx = found;
+    }
 
     this.setData({
       amountYuan: centsToYuan(b.amount),
@@ -52,6 +73,8 @@ Page({
       dateStr: this.formatDateStr(b.date),
       remark: b.remark || '',
       categoryIndex: catIdx >= 0 ? catIdx : 0,
+      consumeType: b.deferred_mode_id ? 'deferred' : 'instant',
+      deferredModeIndex: dmIdx,
     });
   },
 
@@ -65,12 +88,21 @@ Page({
 
   setType(e) {
     const isExpense = e.currentTarget.dataset.type === 'expense';
-    this.setData({ isExpense, categoryIndex: 0 });
+    this.setData({ isExpense, categoryIndex: 0, consumeType: 'instant' });
+  },
+
+  setConsumeType(e) {
+    this.setData({ consumeType: e.currentTarget.dataset.type });
+  },
+
+  onDeferredModeChange(e) {
+    this.setData({ deferredModeIndex: parseInt(e.detail.value) });
   },
 
   async saveBill() {
     const { billId, amountYuan, isExpense, dateStr, remark,
-            expenseCategories, incomeCategories, categoryIndex } = this.data;
+            expenseCategories, incomeCategories, categoryIndex,
+            consumeType, deferredModes, deferredModeIndex } = this.data;
 
     if (!amountYuan || parseFloat(amountYuan) <= 0) {
       wx.showToast({ title: '请输入有效金额', icon: 'none' });
@@ -80,6 +112,8 @@ Page({
     const amount = yuanToCents(amountYuan);
     const cats = isExpense ? expenseCategories : incomeCategories;
     const categoryId = cats[categoryIndex]?._id;
+    const deferredId = (isExpense && consumeType === 'deferred')
+      ? deferredModes[deferredModeIndex]?._id || '' : '';
 
     this.setData({ saving: true });
     try {
@@ -90,6 +124,7 @@ Page({
           category_id: categoryId,
           date: new Date(dateStr),
           remark: remark || '',
+          deferred_mode_id: deferredId,
           updated_at: new Date(),
         },
       });

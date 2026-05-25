@@ -27,6 +27,21 @@
       </picker>
     </view>
 
+    <view class="form-group" wx:if="{{isExpense}}">
+      <text class="form-label">消费类型</text>
+      <view class="consume-type-options">
+        <view class="consume-type {{consumeType === 'instant' ? 'selected' : ''}}"
+          bindtap="setConsumeType" data-type="instant">即时消费</view>
+        <view class="consume-type {{consumeType === 'deferred' ? 'selected' : ''}}"
+          bindtap="setConsumeType" data-type="deferred">延迟消费</view>
+      </view>
+      <picker wx:if="{{consumeType === 'deferred'}}"
+        mode="selector" range="{{deferredModeNames}}" value="{{deferredModeIndex}}"
+        bindchange="onDeferredModeChange">
+        <view class="picker">选择方式：{{deferredModeNames[deferredModeIndex] || '请选择'}}</view>
+      </picker>
+    </view>
+
     <view class="form-group">
       <text class="form-label">日期</text>
       <picker mode="date" value="{{dateStr}}" bindchange="onDateChange">
