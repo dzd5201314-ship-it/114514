@@ -109,16 +109,19 @@ exports.main = async (event, context) => {
       { role: 'user', content: dataPrompt },
     ]);
 
+    let diaryId;
     const existing = await db.collection('ai_diaries')
       .where({ user_id: OPENID, date: _.gte(start).and(_.lte(end)) }).get();
     if (existing.data.length > 0) {
-      await db.collection('ai_diaries').doc(existing.data[0]._id).update({
+      diaryId = existing.data[0]._id;
+      await db.collection('ai_diaries').doc(diaryId).update({
         data: { content, total_expense: totalExpense, total_income: totalIncome, created_at: new Date(), is_saved: existing.data[0].is_saved || false },
       });
     } else {
-      await db.collection('ai_diaries').add({
+      const addRes = await db.collection('ai_diaries').add({
         data: { user_id: OPENID, date: start, content, total_expense: totalExpense, total_income: totalIncome, is_saved: false, created_at: new Date() },
       });
+      diaryId = addRes._id;
     }
 
     // 清理 15 天前未保存的旧日记
@@ -128,7 +131,7 @@ exports.main = async (event, context) => {
     await db.collection('ai_diaries')
       .where({ user_id: OPENID, date: _.lt(fifteenDaysAgo), is_saved: false }).remove();
 
-    return { success: true, data: { content, total_expense: totalExpense, total_income: totalIncome, date: start } };
+    return { success: true, data: { _id: diaryId, content, total_expense: totalExpense, total_income: totalIncome, date: start } };
   } catch (err) {
     console.error('[generateDiary]', err.message);
     return { success: false, error: '日记生成失败，请稍后再试' };
