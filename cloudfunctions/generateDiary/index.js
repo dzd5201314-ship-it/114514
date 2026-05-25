@@ -119,7 +119,7 @@ exports.main = async (event, context) => {
       });
     } else {
       const addRes = await db.collection('ai_diaries').add({
-        data: { user_id: OPENID, date: start, content, total_expense: totalExpense, total_income: totalIncome, is_saved: false, created_at: new Date() },
+        data: { user_id: OPENID, _openid: OPENID, date: start, content, total_expense: totalExpense, total_income: totalIncome, is_saved: false, created_at: new Date() },
       });
       diaryId = addRes._id;
     }
