@@ -17,7 +17,7 @@ Page({
     if (res.data.length > 0) {
       const d = res.data[0];
       this.setData({
-        diary: d,
+        diary: { _id: d._id, content: d.content },
         diaryDate: `${today.getMonth() + 1}月${today.getDate()}日`,
         diaryExpense: formatMoney(d.total_expense || 0),
         diaryIncome: formatMoney(d.total_income || 0),
@@ -36,7 +36,7 @@ Page({
         const d = res.result.data;
         const t = new Date();
         this.setData({
-          diary: d,
+          diary: { _id: d._id, content: d.content },
           diaryDate: `${t.getMonth() + 1}月${t.getDate()}日`,
           diaryExpense: formatMoney(d.total_expense || 0),
           diaryIncome: formatMoney(d.total_income || 0),

@@ -13,7 +13,11 @@ Page({
       .where({ user_id: app.globalData.openid })
       .orderBy('date', 'desc').limit(50).get();
     const list = res.data.map(d => ({
-      ...d,
+      _id: d._id,
+      content: d.content,
+      total_expense: d.total_expense,
+      total_income: d.total_income,
+      is_saved: d.is_saved,
       dateStr: new Date(d.date).toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' }),
       preview: d.content ? d.content.slice(0, 40) + '...' : '',
     }));
@@ -27,7 +31,7 @@ Page({
       const d = res.data;
       const dt = new Date(d.date);
       this.setData({
-        selected: d,
+        selected: { _id: d._id, content: d.content },
         selectedDate: `${dt.getMonth() + 1}月${dt.getDate()}日`,
         selectedExpense: formatMoney(d.total_expense || 0),
         selectedIncome: formatMoney(d.total_income || 0),

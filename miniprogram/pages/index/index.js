@@ -204,7 +204,8 @@ Page({
       const g = res.result.data;
       const pct = g.target_amount > 0 ? Math.min(100, Math.round(g.current_amount / g.target_amount * 100)) : 0;
       this.setData({
-        goal: g, goalPct: pct,
+        goal: { _id: g._id, name: g.name },
+        goalPct: pct,
         goalCurrentStr: formatMoney(g.current_amount),
         goalTargetStr: formatMoney(g.target_amount),
       });
