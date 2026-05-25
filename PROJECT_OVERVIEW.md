@@ -305,8 +305,8 @@ docs/superpowers/
 ## 环境配置
 
 ### 微信云开发
-- **环境 ID：** YOUR_CLOUD_ENV_ID
-- **AppID：** YOUR_APPID
+- **环境 ID：** cloud1-d5gdkokixe9355996
+- **AppID：** wxcf5e43cd9fab8a31
 - **项目名称：** finance-tracker
 
 ### 环境变量
